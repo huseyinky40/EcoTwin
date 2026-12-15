@@ -1,0 +1,42 @@
+% EcoTwin final system architecture (TikZ).
+\begin{tikzpicture}[
+    font=\footnotesize,
+    box/.style={draw=black!70, rounded corners=2pt, align=center, fill=white, inner sep=3pt},
+    phys/.style={box, text width=3.3cm, fill=blue!6},
+    comm/.style={box, text width=2.4cm, fill=orange!8},
+    intel/.style={box, text width=3.6cm, minimum height=0.9cm, fill=teal!6},
+    app/.style={box, text width=2.9cm, fill=violet!6},
+    arr/.style={-{Stealth[length=2mm]}, thick, black!75},
+    lbl/.style={font=\scriptsize, black!70, fill=white, inner sep=1pt},
+    layer/.style={font=\footnotesize\bfseries, align=center}
+  ]
+  \node[layer] at (1.7, 4.9) {Device layer};
+  \node[layer] at (6.0, 4.9) {Communication\\layer};
+  \node[layer] at (10.7, 4.9) {Intelligence layer\\(Python ``brain'')};
+  \node[layer] at (15.0, 4.9) {Application\\layer};
+
+  \node[phys] (sim) at (1.7, 2.6) {\textbf{Virtual office floor}\\ 10 rooms, 1-min step\\ (Python simulator)};
+  \node[phys] (esp) at (1.7, -1.2) {\textbf{ESP32 in Wokwi}\\ DHT22, PIR, LDR,\\ window switch, 2 relays\\ + 18-LED panel\\ (3$\times$74HC595)};
+
+  \node[comm] (pub) at (6.0, -1.2) {Public broker\\ (HiveMQ) + bridge};
+  \node[comm] (broker) at (6.0, 0.9) {\textbf{MQTT broker}\\ Mosquitto};
+
+  \node[intel] (ing) at (10.7, 3.3) {Ingest \& storage (SQLite)};
+  \node[intel] (ai) at (10.7, 1.95) {AI: pre-heat model,\\ second opinion, forecast};
+  \node[intel] (rule) at (10.7, 0.6) {Rule engine R1--R5};
+  \node[intel] (milp) at (10.7, -0.75) {Tariff-aware MILP\\ planner (17:00 daily)};
+  \node[intel] (log) at (10.7, -2.1) {Decision log\\ (reason + saving)};
+  \begin{scope}[on background layer]
+    \node[draw=teal!60!black, dashed, rounded corners=4pt, fit=(ing)(log), inner sep=5pt] (brain) {};
+  \end{scope}
+
+  \node[app] (dash) at (15.0, 0.6) {\textbf{Digital-twin dashboard}\\ (Streamlit): floor plan, tariff, plan, decisions, Wokwi board};
+
+  \draw[arr] (sim.east) -- node[lbl, above, sloped] {telemetry} (broker.north west);
+  \draw[arr] ([yshift=4pt]esp.east) -- node[lbl, above] {telemetry} ([yshift=4pt]pub.west);
+  \draw[arr] ([yshift=-4pt]pub.west) -- node[lbl, below] {commands} ([yshift=-4pt]esp.east);
+  \draw[arr, <->] (pub) -- (broker);
+  \draw[arr] ([yshift=5pt]broker.east) -- node[lbl, above] {subscribe} ([yshift=5pt]brain.west |- broker.east);
+  \draw[arr] ([yshift=-5pt]brain.west |- broker.east) -- node[lbl, below] {commands} ([yshift=-5pt]broker.east);
+  \draw[arr] (brain.east |- dash) -- (dash.west);
+\end{tikzpicture}

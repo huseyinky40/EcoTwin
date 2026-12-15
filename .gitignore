@@ -1,0 +1,35 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Data (downloaded, reproducible via ml/download_data.py)
+data/raw/
+
+# macOS
+.DS_Store
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Local runtime
+*.db
+
+# Local simulation database
+data/*.db
+
+# Other
+node_modules/
+*.zip
+~$*

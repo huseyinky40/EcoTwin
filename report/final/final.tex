@@ -1,0 +1,571 @@
+%Final report - Interdisciplinary Engineering Project
+%T.C. Istanbul Arel University, Faculty of Engineering
+%Based on the AREL thesis template (arel_thesis.sty). Compile with: tectonic -X compile final.tex
+\documentclass[12pt]{report}
+\usepackage{arel_thesis}
+
+\usepackage[top= 1cm, bottom= 2.54cm, left= 3.17cm, right= 3.17cm]{geometry}
+
+\usepackage{fontspec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\usepackage{caption}
+\usepackage{float}
+\captionsetup{font=small, labelfont=bf}
+\graphicspath{{figures/}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+%%%% Declarations %%%%
+\degree{Bachelor of Science}
+\department{Engineering}
+\gradyear{December 2026}
+\studentname{Hüseyin Kaya}
+\studentid{220303036}
+\title{EcoTwin: An IoT and AI-Based Smart Building Energy Management System}
+\supervisor{Asst.\ Prof.\ Dr.\ Mert Yağcıoğlu}
+
+\makeatletter
+\renewcommand*{\maketitle}{%
+  \begin{titlepage}
+    \begin{center}
+      \mbox{}
+      \vfill
+      \includegraphics[width=0.1\linewidth]{logo}\\[0.8cm]
+      {\bf \Large \@title}\\[0.6cm]
+      {\large Final Report}\\
+      \vfill
+      \textbf{Written by:}\\
+      Hüseyin Kaya (220303036)\\
+      {\small Computer Engineering \& Electrical--Electronics Engineering (Double Major)}\\[0.25cm]
+      Ada Şevval Sari (220303023)\\
+      {\small Computer Engineering}\\[0.25cm]
+      Burak Değirmenci (220302031)\\
+      {\small Industrial Engineering}\\
+      \vfill
+      \textbf{Supervised by:}\\
+      \@supervisor\\
+      \vfill
+      \textit{A final report submitted for the course\\
+      Interdisciplinary Engineering Project\\
+      Faculty of Engineering, T.C. Istanbul Arel University\\}
+      \vfill
+      {Istanbul, \@gradyear}\\
+      \vspace{.01\textheight}
+      \mbox{}
+    \end{center}
+    \setcounter{page}{1}
+  \end{titlepage}
+  \setcounter{page}{2}
+}
+\makeatother
+
+\begin{document}
+
+\setstretch{1.5}
+\maketitle
+
+\begin{preliminary}
+
+	\chapter*{Acknowledgement}
+
+	We would like to thank our supervisor, Asst.\ Prof.\ Dr.\ Mert Yağcıoğlu, for his guidance and feedback throughout this project. His guidance helped us to keep the project focused on clear objectives and on results that can be measured.
+
+	We also thank the Faculty of Engineering of Istanbul Arel University for giving us the opportunity to work on a project that brings computer, electrical--electronics and industrial engineering together.
+
+	This work would not have been possible without open data. We are grateful to the research groups that shared the Aalborg and Vienna office data sets and the UCI data sets, and to the Turkish State Meteorological Service and the European Commission's PVGIS service for their climate data.
+
+	\chapter*{Undertaking}
+	This is to declare that the project entitled ``EcoTwin: An IoT and AI-Based Smart Building Energy Management System'' is an original work done by the undersigned as part of the Interdisciplinary Engineering Project course at the Faculty of Engineering, Istanbul Arel University.
+
+	The analysis, design and system development reported here were carried out by the project team. AI-assisted tools were used to support code development, literature organisation and language editing. All outputs were reviewed by the team, and the team takes full responsibility for the content. This project has not been submitted to any other college or university.
+
+\newpage
+\begin{abstract}
+Buildings use about 30\% of the world's final energy~\cite{iea_buildings}, and part of it is wasted: lights stay on in empty rooms, air conditioners run with open windows, and flexible loads run in the most expensive evening hours. This report presents EcoTwin, a low-cost smart building energy management system based on the Internet of Things (IoT) and artificial intelligence (AI). EcoTwin runs on a fully virtual testbed: an ESP32 board with real sensor and relay circuits is simulated in Wokwi, and a Python simulator models a ten-room office floor in Istanbul. Every number of the virtual building comes from a named source: occupant behaviour is measured from two real office data sets (Aalborg, 522 office days; Vienna, one year), the climate comes from Turkish State Meteorological Service and PVGIS data, and the building physics follows TS~825, ISO~13790 and EN standards. The remaining assumptions are listed and tested.
+
+A Python ``brain'' receives the data over MQTT. Five rules switch off lights and air conditioners in empty rooms, use daylight, react to open windows and to arrivals. An AI model (AUC 0.979) predicts which rooms will be used in the next 90 minutes and pre-heats them. A mixed-integer linear programming (MILP) model plans electric vehicle charging, a water heater and a dishwasher for Türkiye's three-time tariff. A live dashboard (digital twin) explains every decision, and the Wokwi board is linked to one room of the virtual building in real time.
+
+In ten simulated buildings (November test week), EcoTwin cut the electricity bill by 35.3\%~$\pm$~0.8\% (39.3\% of the loads it controls) and the hourly peak demand from 11.6 to 7.4~kW. Over a full year it saves about 27,100~TL (37.6\%). The energy saving is small (2.0\% per year), because real occupants rarely leave devices on. A rules-only system saves more energy (4.8\%) but increases uncomfortable occupied hours by 66\%; with AI pre-heating, EcoTwin reduces them by 15\% compared to a building without any system.
+
+\vspace{0.3cm}
+\noindent\textbf{Keywords:} smart building, energy management, IoT, ESP32, occupancy, machine learning, MILP, time-of-use tariff, digital twin.
+\end{abstract}
+
+\setstretch{1.0}
+\tableofcontents
+\listoffigures
+\addcontentsline{toc}{chapter}{\listfigurename}%
+\listoftables
+\addcontentsline{toc}{chapter}{\listtablename}%
+
+\end{preliminary}
+\setstretch{1.5}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Introduction}
+
+\section{Motivation and Problem}
+
+Buildings use about 30\% of the world's final energy and cause 26\% of energy-related emissions~\cite{iea_buildings}. Much of this energy is wasted because devices do not know what is happening in the building. Lights stay on in empty rooms, air conditioners run while a window is open, and loads such as electric vehicle (EV) charging or water heaters start in the evening.
+
+In Türkiye, a three-time electricity tariff is available: day (06:00--17:00), peak (17:00--22:00) and night (22:00--06:00)~\cite{epdk_tariff}. With the 2026 prices of 4.38, 6.17 and 2.94~TL/kWh~\cite{tariff_guide2026}, peak electricity costs more than twice as much as night electricity. A building that knows \emph{who is in which room}, \emph{who will come soon} and \emph{when energy is cheap} can therefore save both energy and money.
+
+Low-cost IoT devices make this possible~\cite{alfuqaha2015iot, minoli2017iot}, but most low-cost solutions solve only one part of the problem, such as remote switching or monitoring. Our project question is:
+
+\begin{quote}
+\emph{Can a low-cost IoT and AI system reduce the energy use and electricity cost of an office building without making occupants less comfortable, and explain its decisions?}
+\end{quote}
+
+\section{Objectives}
+
+Table~\ref{tab:objectives} lists the objectives set in the midterm report and whether they were met.
+
+\begin{table}[!htbp]
+\caption{Project objectives, success criteria and final status.}
+\label{tab:objectives}
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l Y Y Y@{}}
+\toprule
+\# & Objective & Success criterion & Result \\
+\midrule
+O1 & Virtual IoT testbed & All sensors send data; reaction $<2$~s & Met: Wokwi board and simulator; reaction within 1~s \\
+O2 & Detect occupancy & Accuracy $\geq 95\%$ & Met: 97.9\% / 99.1\% (public data) \\
+O3 & Forecast energy use & Better than a simple baseline & Met: CV(RMSE) 74.5\% vs.\ 124.3\% \\
+O4 & Stop energy waste & All waste cases handled & Met: rules R1--R4 \\
+O5 & Move flexible loads to cheap hours & Lower cost, all deadlines met & Met: 0\% of flexible energy in peak, no missed deadline \\
+O6 & Show the building live and explain decisions & Every action logged with reason and saving & Met: live dashboard and decision log \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Originality}
+
+EcoTwin combines the following parts in one low-cost and explainable system:
+\begin{itemize}
+  \item \textbf{A source-based virtual building:} occupant behaviour is calibrated on two real office data sets, and every physical value has a standard or a data source. Assumptions are listed and tested.
+  \item \textbf{AI that protects comfort:} rules alone save energy but make people sit in cold rooms. An AI model predicts arrivals and pre-heats rooms, so EcoTwin saves money and improves comfort at the same time.
+  \item \textbf{Tariff-aware planning for Türkiye:} a MILP model plans flexible loads for the national three-time tariff every evening.
+  \item \textbf{Hardware in the loop of the digital twin:} the simulated ESP32 board is a room of the virtual building; its sensors drive that room, and the system's decisions come back to its relays.
+\end{itemize}
+
+\section{Team and Roles}
+
+\begin{table}[H]
+\caption{Team members and roles.}
+\label{tab:roles}
+\centering
+\small
+\setstretch{1.0}
+\begin{tabularx}{\linewidth}{@{}P{3.0cm} P{4.4cm} Y@{}}
+\toprule
+Member & Field & Main tasks \\
+\midrule
+Hüseyin Kaya & Computer Eng.\ \& Electrical--Electronics Eng.\ (double major) & IoT design, ESP32 firmware and circuit, MQTT, system integration \\
+Ada Şevval Sari & Computer Engineering & Machine learning models, back end, dashboard \\
+Burak Değirmenci & Industrial Engineering & Optimisation model, cost analysis, project planning \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Report Outline}
+
+Chapter~\ref{ch:background} summarises related work. Chapter~\ref{ch:method} describes the system and the virtual building. Chapter~\ref{ch:results} presents the results, and Chapter~\ref{ch:discussion} discusses limitations. Chapter~\ref{ch:conclusion} concludes the report.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Background}\label{ch:background}
+
+\section{IoT and Smart Buildings}
+
+A building energy management system watches and controls the devices that use energy in a building. IoT makes such systems cheaper, because small microcontrollers and sensors can measure the building and send the data over the network~\cite{minoli2017iot, pan2015iot}. A common protocol is MQTT~\cite{oasis2019mqtt}: devices \emph{publish} messages to a \emph{broker}, and other programs \emph{subscribe} to them. We use the open-source Mosquitto broker~\cite{light2017mosquitto}.
+
+\section{Occupancy and Occupant Behaviour}
+
+Knowing whether a room is occupied is the base of smart control~\cite{chen2018occupancy}. Agarwal et~al.~\cite{agarwal2010occupancy} controlled the air conditioning of an office building with low-cost occupancy sensors. Candanedo and Feldheim~\cite{candanedo2016occupancy} detected occupancy from light, temperature, humidity and CO$_2$. Recent open data sets record real occupants: Melgaard et~al.~\cite{melgaard2024aalborg} measured six offices in Aalborg with cameras and motion sensors, and Mahdavi et~al.~\cite{mahdavi2019vienna} recorded presence, window and light actions in Vienna offices for one year. We use these data sets to make our virtual occupants behave like real ones.
+
+\section{Energy Forecasting}
+
+Machine learning models can learn energy use from past data~\cite{amasyali2018review}. Tree-based models such as Random Forest~\cite{breiman2001rf} and LightGBM~\cite{ke2017lightgbm} work well for this task~\cite{miller2020gepiii}. A model must always be trained on the past and tested on the future~\cite{hyndman2021fpp3}, and ASHRAE Guideline~14~\cite{ashrae2014g14} gives error measures for building energy models.
+
+\section{Optimisation and Digital Twins}
+
+Many studies plan appliances according to electricity prices~\cite{mohsenian2010load, pipattanasomporn2012hem, shareef2018hems}. Model predictive control~\cite{drgona2020mpc} and reinforcement learning~\cite{vazquez2019rl, wang2020rl} are more advanced, but they need a detailed building model or long training. A digital twin is a live virtual copy of a physical system that is updated with its data~\cite{grieves2017dt, deng2021dt}.
+
+\section{Comparison with Related Work}
+
+\begin{table}[!htbp]
+\caption{Comparison of related work with EcoTwin.}
+\label{tab:related}
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}P{3.6cm} Y Y@{}}
+\toprule
+Work & Main focus & What EcoTwin adds \\
+\midrule
+Agarwal et~al.~\cite{agarwal2010occupancy} & Occupancy-based air conditioning & Window and daylight rules, AI pre-heating, tariff planning \\
+Pan et~al.~\cite{pan2015iot} & IoT framework for building energy & Machine learning and explained decisions \\
+Candanedo et~al.~\cite{candanedo2016occupancy, candanedo2017appliances} & Offline occupancy detection and energy prediction & Models used inside a live control system \\
+Mohsenian-Rad et~al.~\cite{mohsenian2010load}, Pipattanasomporn et~al.~\cite{pipattanasomporn2012hem} & Appliance planning by price or demand limit & Turkish three-time tariff in a live IoT system \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{System Design}\label{ch:method}
+
+\section{System Overview}
+
+EcoTwin has four layers (Figure~\ref{fig:architecture}). In the \emph{device layer}, the simulated ESP32 board and the building simulator produce sensor data and switch devices. In the \emph{communication layer}, data and commands travel as MQTT messages. The \emph{intelligence layer} is a Python program, the ``brain''. It stores the data, runs the AI models, the rules and the optimisation model, and saves every decision with its reason. The \emph{application layer} is the live dashboard. The rules use only what sensors report (motion, light, window, device states), never the hidden true occupancy of the simulator.
+
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{\linewidth}{!}{\input{figures/architecture.tex}}
+  \caption{System architecture of EcoTwin.}
+  \label{fig:architecture}
+\end{figure}
+
+\section{ESP32 Board in Wokwi}
+
+The board is built in the Wokwi online simulator~\cite{wokwi} and runs normal Arduino code, which could also run on a real ESP32. It has two parts:
+\begin{itemize}
+  \item \textbf{Hands-on room:} a DHT22 temperature and humidity sensor, a PIR motion sensor, an LDR light sensor, a window switch, and two relays with LEDs for the light and the air conditioner. This room is linked to the \emph{Manager} room of the virtual building: while the board is online, its motion sensor and window switch replace the simulated people and window of that room, and the commands that EcoTwin chooses for it switch the board's relays.
+  \item \textbf{LED panel:} 18 LEDs show the light and air conditioner of the other nine rooms live. Because the ESP32 does not have enough free pins, the LEDs are driven by three chained 74HC595 shift registers, which need only three pins.
+\end{itemize}
+The board sends its readings every 2~seconds. The Wokwi simulator can reach only public MQTT brokers, so a small bridge program copies messages between a public broker and the local Mosquitto broker. In tests, a motion in the Wokwi room switched on the board's light and air conditioner relays within one second.
+
+The building simulator and the brain run in \emph{lock-step}: after each simulated minute, the simulator waits until the brain confirms that it has processed that minute. Without this, commands arrived several simulated minutes late when the demo ran fast (for example, the air conditioner was switched off 8~minutes after a window opened). If the brain does not answer, the simulator continues on its own after three tries.
+
+\section{Virtual Office Floor}\label{sec:building}
+
+The building simulator models one office floor in Istanbul with ten rooms of 25~m$^2$: six offices, two meeting rooms, a lab and a manager's office. It runs in one-minute steps. Table~\ref{tab:sources} lists the sources of its values.
+
+\textbf{Occupants.} The \emph{shape} of the daily schedule (how much arrival, lunch and leaving times vary, short absences of 10~minutes to 2~hours, about 1.4 people per occupied office) is measured from 522 office days of the Aalborg data set~\cite{melgaard2024aalborg}. Danish offices start and finish earlier than Turkish ones, so the schedule is centred on usual Turkish office hours (08:30 arrival, 12:30 lunch, 17:30 leaving). The Aalborg data also shows that a motion sensor misses a present person 1.3\% of the occupied time; the simulator's ``sitting still'' periods are tuned to the same value. Window opening (0.08 openings per occupied hour, open for 15--123~minutes) is measured in the Vienna offices~\cite{mahdavi2019vienna} in the heating season. The share of departures after which the light stays on (3\%, 2 of 67 departures) comes from the Vienna and the UCI~\cite{uci_occupancy} offices. Room humidity rises slowly when people are present; its rate and the sensor noise are measured on the real UCI office (Section~\ref{sec:realcheck}).
+
+\textbf{Climate and physics.} Outdoor temperature follows the monthly statistics of the Turkish State Meteorological Service for Istanbul~\cite{mgm_istanbul}, and sunlight follows the PVGIS typical year~\cite{pvgis}. Each room's temperature is calculated with the simple hourly method of ISO~13790 (5R1C)~\cite{iso13790}, with wall and window losses, ventilation and solar gains from TS~825~\cite{ts825}. People and computers add heat~\cite{ashrae_fund}. Comfort uses the operative (felt) temperature of EN~16798-1~\cite{en16798}: 20--24~°C in winter and up to 26~°C in summer.
+
+\textbf{Devices.} Each room has an 8~W/m$^2$ lighting load~\cite{ashrae901} and a 3.5~kW split air conditioner (heating SCOP 4.2, cooling SEER 6.5)~\cite{daikin_ftxf35}. Computers use 70~W per person and are not controlled by EcoTwin; they are included in the bill. Light is needed when the desk has less than 500~lux~\cite{en12464}.
+
+\textbf{Flexible loads.} Two company EVs (3.7~kW~\cite{iec61851}, 4 and 3~hours), a kitchen water heater (2.0~kW, 2~h) and a dishwasher (1.2~kW, 2~h, without interruption) are requested at 17:00--18:00 and must finish by the next morning.
+
+\begin{table}[!htbp]
+\caption{Sources of the virtual building values.}
+\label{tab:sources}
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}Y P{5.2cm}@{}}
+\toprule
+Value & Source \\
+\midrule
+Arrival, lunch, leaving times; absences; people per office; PIR misses & Aalborg offices, camera and PIR data~\cite{melgaard2024aalborg} \\
+Window opening rate and duration & Vienna offices, one year~\cite{mahdavi2019vienna} \\
+Leaving the light on (3\%) & Vienna~\cite{mahdavi2019vienna} and UCI~\cite{uci_occupancy} offices \\
+Outdoor temperature; sunlight & MGM Istanbul~\cite{mgm_istanbul}; PVGIS~\cite{pvgis} \\
+Room heat model; U-values, ventilation, solar gain & ISO 13790~\cite{iso13790}; TS 825~\cite{ts825} \\
+Comfort range; required light & EN 16798-1~\cite{en16798}; EN 12464-1~\cite{en12464} \\
+Lighting power; heat of people and computers & ASHRAE 90.1~\cite{ashrae901}; ASHRAE Fundamentals~\cite{ashrae_fund} \\
+Air conditioner power and efficiency & Daikin product data~\cite{daikin_ftxf35} \\
+Tariff; CO$_2$ factor (0.462 kg/kWh) & EPDK~\cite{epdk_tariff, tariff_guide2026}; Ministry of Energy~\cite{etkb_co2} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Assumptions.} The following values have no direct source and are reported as assumptions: the share of departures after which the air conditioner is left on (10\%, tested at 5\% and 15\%), the effective opening of a tilted window (0.25~m$^2$), four people in a meeting, the Turkish office hours above, and the flexible loads, which are a scenario. Room size and window share are design choices.
+
+\textbf{Baseline.} Without EcoTwin, people switch the light on when the room is dark and the air conditioner on when it is cold or hot, and switch them off when they leave, except in the measured or assumed share of departures. Flexible loads start as soon as they are requested.
+
+\section{Control Rules}
+
+The rule engine (Table~\ref{tab:rules}) turns readings into actions. For every action, it saves the reason (for example ``no motion for 15 min'') and the estimated saving.
+
+\begin{table}[!htbp]
+\caption{Control rules of EcoTwin.}
+\label{tab:rules}
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}P{2.6cm} Y Y@{}}
+\toprule
+Rule & Condition & Action \\
+\midrule
+R1 Empty room & No motion for 15~min (light) or 40~min (air conditioner), and the AI second opinion does not say ``still occupied'' & Light / air conditioner off \\
+R2 Daylight & At least 500~lux of daylight while the light is on & Light off \\
+R3 Open window & Window open while the air conditioner is on & Air conditioner off, warning; back on when closed \\
+R4 Arrival & Motion in a dark or cold room (Wokwi-linked room, where nobody switches devices by hand) & Light / air conditioner on \\
+R5 AI pre-heat & Probability of use in the next 90~min $\geq 0.7$ & Air conditioner on early; not switched off during short absences \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{AI Models}
+
+\textbf{Pre-heating model.} A LightGBM classifier~\cite{ke2017lightgbm} predicts whether a room will be used in the next 90 minutes. Its inputs are the time of day, the day of the week, the room type, the minutes since the last motion, recent motion, and whether the room was used at the same time yesterday and last week. If the probability is at least 0.7, the room is heated (or cooled) before people arrive. The threshold was chosen on a separate validation week.
+
+\textbf{Second opinion.} When a room shows no motion for 15 minutes, a second classifier checks whether a still-sitting person might be in the room (using humidity change, recent motion, time and room type) before R1 switches the light off.
+
+\textbf{Energy forecast.} Every midnight, a model forecasts the next 24 hours of building energy use from the same hour yesterday and last week, the hour and the day of the week.
+
+All models learn only from weeks 1--2 of one simulated building. Week 3 is used to choose thresholds, and week 4 is the test week. The model was also tested on the public UCI data in the midterm phase.
+
+\section{Tariff-Aware Optimisation Model}\label{sec:milp}
+
+Every workday at 17:00, a MILP model plans the flexible loads for the next 24 hours. For each load $a$ and hour $t$, a binary variable $x_{a,t}$ shows if the load runs. $P_a$ is its power, $D_a$ its duration, $c_t$ the price, $B_t$ the forecast fixed load and $P^{\max}$ the contracted power limit (20~kW):
+\begin{align}
+\min \quad & \sum_{t} c_t \Big( B_t + \sum_{a} P_a\, x_{a,t} \Big) \label{eq:obj}\\
+\text{s.t.} \quad & \sum_{t=e_a}^{l_a-1} x_{a,t} = D_a \quad \forall a \label{eq:dur}\\
+& B_t + \sum_{a} P_a\, x_{a,t} \le P^{\max} \quad \forall t \label{eq:cap}\\
+& x_{a,t} \in \{0,1\}. \nonumber
+\end{align}
+Equation~\eqref{eq:obj} minimises the cost, Equation~\eqref{eq:dur} makes each load run long enough between its request $e_a$ and deadline $l_a$, and Equation~\eqref{eq:cap} keeps the total load under the limit. The dishwasher must run without a break; this is modelled with extra start variables. The model is solved with PuLP~\cite{mitchell2011pulp} in less than a second.
+
+\section{Dashboard}
+
+The dashboard (Figure~\ref{fig:dashboard}) is built with Streamlit~\cite{streamlit} and refreshes every few seconds. It shows a floor plan with the state of every room (people, temperature, light, air conditioner, window, AI arrival probability), the current tariff period, today's cost and saving, the flexible load plan as 24-hour bars coloured by tariff, the decision log with reasons, and the live state of the Wokwi board.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{dashboard.png}
+  \caption{The live dashboard on a simulated Monday morning: tariff ribbon with EcoTwin decisions, key numbers, floor plan with the AI arrival probability of each room, and the decision log with reasons.}
+  \label{fig:dashboard}
+\end{figure}
+
+\section{Experiment Design}
+
+Four set-ups are compared: \emph{baseline} (no system), \emph{rules only} (R1--R3), \emph{EcoTwin} (rules and AI) and \emph{EcoTwin with tariff planning} (the full system). The test week is simulated for ten different buildings (random seeds 42--51); nine of them were never seen by the AI models. We report the mean and standard deviation. Savings are given for the whole bill (including computers) and for the loads that EcoTwin controls (lights, air conditioners, flexible loads). To cover the whole year, the same comparison is repeated with the climate of each month.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Results}\label{ch:results}
+
+All numbers in this chapter come from our Python scripts and can be reproduced.
+
+\section{Main Result: November Test Week}
+
+Table~\ref{tab:main} shows the results for the November test week. The full EcoTwin system reduces the weekly bill from 1,512~TL to 979~TL, a saving of 533~TL (35.3\%~$\pm$~0.8\%). All ten buildings show a saving. For the loads it controls, the saving is 39.3\%~$\pm$~0.9\%. The highest hourly demand falls by 36\%, from 11.6 to 7.4~kW, and no flexible load misses its deadline.
+
+\begin{table}[!htbp]
+\caption{Results of the November test week (mean of 10 buildings $\pm$ standard deviation).}
+\label{tab:main}
+\centering
+\small
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+ & Baseline & Rules only & EcoTwin & \textbf{EcoTwin + tariff} \\
+\midrule
+Energy (kWh/week) & 275.6 & 262.7 & 272.1 & \textbf{272.1} \\
+Cost (TL/week) & 1,512 & 1,459 & 1,500 & \textbf{979} \\
+Cost saving, whole bill (\%) & -- & 3.5 & 0.8 & \textbf{35.3 $\pm$ 0.8} \\
+Cost saving, controlled loads (\%) & -- & 3.9 & 0.9 & \textbf{39.3 $\pm$ 0.9} \\
+Energy saving, whole bill (\%) & -- & 4.7 $\pm$ 1.2 & 1.3 $\pm$ 1.3 & \textbf{1.3 $\pm$ 1.3} \\
+Highest hourly demand (kW) & 11.6 & 11.6 & 11.5 & \textbf{7.4} \\
+Occupied hours below 20~°C & 8.7 & 20.2 & 9.0 & \textbf{9.0} \\
+Occupied minutes in the dark & 0 & 8.7 & 7.9 & \textbf{7.9} \\
+Flexible load deadlines missed & 0 & 0 & 0 & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Most of the money is saved by the tariff planning. Without planning, 99.8\% of the flexible energy (161.5~kWh per week) is used in peak hours and costs 995~TL; with the plan, none of it is in peak hours and it costs 475~TL. The planning does not save energy, it only moves it to cheaper hours. On a typical evening shown on the dashboard, the plan costs 95~TL instead of 199~TL.
+
+The rules alone save the most energy (4.7\%), but people sit in a cold room more than twice as long (20.2 instead of 8.7 hours per week, for all rooms together). The reason is that R1 switches the air conditioner off during absences, and the slow room needs time to heat again. With AI pre-heating, EcoTwin keeps comfort at the baseline level (9.0 hours) but saves less energy (1.3\%), because it heats rooms before people arrive.
+
+\section{Whole Year}
+
+Figure~\ref{fig:seasons} shows the weekly cost for each month, and Table~\ref{tab:year} gives the yearly totals. The cost saving is between 32\% (January) and 44\% (May). In winter, the heating load is larger, so the share of the flexible loads in the bill is smaller.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.9\linewidth]{seasons.pdf}
+  \caption{Weekly electricity cost and cost saving for each month (10 buildings).}
+  \label{fig:seasons}
+\end{figure}
+
+\begin{table}[!htbp]
+\caption{Estimated yearly results (10 buildings, climate of each month).}
+\label{tab:year}
+\centering
+\small
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+ & Baseline & Rules only & EcoTwin (full) \\
+\midrule
+Energy saving (kWh, \%) & -- & 625 (4.8\%) & 265 (2.0\%) \\
+Cost saving (TL, \%) & -- & -- & 27,131 (37.6\%) \\
+Cost saving, controlled loads (\%) & -- & -- & 42.2 \\
+CO$_2$ saving (t) & -- & 0.29 & 0.12 \\
+Occupied hours outside 20--26~°C (10 rooms) & 1,206 & 1,997 & \textbf{1,027} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:comfort} compares comfort and energy saving by month. The rules save energy in every month but make comfort worse in every month; over the year they cause 66\% more uncomfortable hours. EcoTwin has 15\% fewer uncomfortable hours than the building without any system, and it still saves energy in every month. So the AI part changes the system from ``save energy at the cost of comfort'' to ``save money and improve comfort''.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{seasons_comfort.pdf}
+  \caption{Left: occupied hours outside 20--26~°C per week. Right: energy saving compared to the baseline.}
+  \label{fig:comfort}
+\end{figure}
+
+\section{AI Models}
+
+\textbf{Pre-heating model.} On the test week, the classifier reached an AUC of 0.979, an accuracy of 92.4\% and an F1 score of 0.85. Figure~\ref{fig:importance} shows which inputs it uses most, measured with permutation importance~\cite{fisher2019perm}: the minutes since the last motion, the time of day, and the day of the week. These are the signals a person would also use to guess when a colleague comes back. One limit of this method is that similar inputs (for example, motion in the last 30 and in the last 60 minutes) can replace each other, so they may look less important than they are.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{feature_importance.pdf}
+  \caption{Permutation importance of the inputs of the AI models (test week).}
+  \label{fig:importance}
+\end{figure}
+
+\textbf{Second opinion.} Real occupants rarely sit still for long: in the test week, only 0.18\% of the moments with no motion for 15~minutes had a person in the room. The second opinion found 19.3\% of these cases. Its effect is therefore small: occupied minutes in the dark fall from 8.7 to 7.9 per week. A test without it (ablation) gave the same cost saving. Without the humidity inputs, the second opinion found none of these cases, so the humidity change is its most useful signal.
+
+\textbf{Energy forecast.} The 24-hour forecast made at midnight had a mean absolute error of 0.28~kWh per hour and a CV(RMSE) of 74.5\%, compared to 124.3\% for the ``same as yesterday'' baseline. Its bias (NMBE) is $-1.8\%$, within the $\pm 10\%$ limit of ASHRAE Guideline~14~\cite{ashrae2014g14}. The CV(RMSE) target of 30\% is not met, because the hourly use of a small floor jumps when single devices switch. For the plan, the bias matters most, because the plan uses the forecast only to respect the power limit.
+
+\textbf{Pre-heating decisions in detail.} During development, every pre-heating decision of one test week was followed. In offices, most decisions were on time; the model was also very good when people came back from lunch. In meeting rooms, however, about 40\% of the pre-heating was wasted, because meetings start at random times that cannot be predicted from past motion. Two changes were tested and not used: switching pre-heating off in meeting rooms saved energy but made comfort worse than without EcoTwin, and choosing a 30, 60 or 90-minute horizon from the room temperature saved only 0.4\% energy. In a real building, a better solution is to connect EcoTwin to the meeting calendar.
+
+\textbf{Public data (midterm phase).} With only temperature, humidity and light, logistic regression detected occupancy with 97.9\% and 99.1\% accuracy on the two UCI test sets~\cite{uci_occupancy}, without a CO$_2$ sensor (Figure~\ref{fig:occ}). On the UCI appliances data~\cite{uci_appliances}, Random Forest with weekly retraining beat a simple baseline in 12 of 13 weeks (Figure~\ref{fig:walk}). In a household example with the same tariff, the MILP model reduced the daily cost by 35.4\% and the peak power from 7.8 to 4.9~kW.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{occ_feature_sets.pdf}
+  \caption{Occupancy detection accuracy for four sensor sets (UCI data).}
+  \label{fig:occ}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{fc_walk_forward.pdf}
+  \caption{Weekly forecast error of the baseline and Random Forest (UCI data).}
+  \label{fig:walk}
+\end{figure}
+
+\section{Is the Simulated Data Realistic?}\label{sec:realcheck}
+
+The second opinion uses the humidity change of a room, so we checked this signal on the real UCI office~\cite{uci_occupancy}, without the light sensor (EcoTwin switches the light itself). Table~\ref{tab:realcheck} shows the results. The first version of the simulator raised the humidity about eight times too fast after people arrived. We measured the rise rate and the sensor noise on the real data and corrected the simulator: 30~minutes after arrival, humidity now rises by 0.34 percentage points, compared to 0.50 in the real office. A model trained only on simulated data reaches a balanced accuracy of 72.0\% on the real office, so the simulated signal is close to reality but not perfect. The real data also shows that a low-cost CO$_2$ sensor would raise the share of detected occupied moments from 66\% to 88\%.
+
+\begin{table}[!htbp]
+\caption{Occupancy detection from the humidity change, real office vs.\ simulator (balanced accuracy).}
+\label{tab:realcheck}
+\centering
+\small
+\begin{tabular}{@{}l r@{}}
+\toprule
+Test & Balanced accuracy (\%) \\
+\midrule
+Real office (UCI), humidity change & 79.5 \\
+Real office (UCI), humidity and CO$_2$ change & 89.3 \\
+Simulator, humidity change & 87.4 \\
+Model trained on the simulator, tested on the real office & 72.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Balanced accuracy is the mean of the accuracy for occupied and for empty moments. It is used because rooms are empty most of the time (nights and weekends), which makes normal accuracy look too high.
+
+\section{Sensitivity Analysis}
+
+\textbf{Rule settings.} Figure~\ref{fig:sens} shows how the results change with the main settings (5 buildings). The cost saving stays between 35\% and 37\% for all settings, so the main result does not depend on our choices. The settings change comfort: a light-off delay of 5~minutes leaves people in the dark for 39~minutes per week, while 15~minutes gives 7~minutes and 30~minutes gives none. A higher pre-heating threshold saves a little more money but leaves people in cold rooms longer. Our default values (15~min, 40~min, 0.7) are a balance between saving and comfort.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{sensitivity.pdf}
+  \caption{Sensitivity of the cost saving and comfort to the rule settings. Dotted lines: default values.}
+  \label{fig:sens}
+\end{figure}
+
+\textbf{Air conditioner left on.} The share of departures after which the air conditioner stays on has no data source, so we tested 5\%, 10\% and 15\% (Table~\ref{tab:acforget}). The cost saving stays at 35--36\% and the comfort result is the same. This assumption therefore does not change the conclusions.
+
+\begin{table}[!htbp]
+\caption{Effect of the ``air conditioner left on'' assumption (November test week, 10 buildings).}
+\label{tab:acforget}
+\centering
+\small
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+AC left on & Rules: energy & EcoTwin: energy & EcoTwin: cost & TL saved / week \\
+\midrule
+5\% & 4.2\% & 0.8\% & 35.1\% & 529 \\
+\textbf{10\% (model)} & \textbf{4.7\%} & \textbf{1.3\%} & \textbf{35.3\%} & \textbf{533} \\
+15\% & 5.3\% & 2.0\% & 35.6\% & 541 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Comparison with Real Turkish Offices}
+
+The Ministry of Energy's 2024 benchmarking report gives 138~kWh/m$^2$ per year for 80 Turkish office buildings, 67\% of it electricity~\cite{etkb_benchmark}. In the virtual floor, heating needs 19.7 and cooling 14.4~kWh/m$^2$ of heat, and air conditioners, lights and computers use about 19~kWh/m$^2$ of electricity per year, compared to about 92~kWh/m$^2$ in real offices. The heating level is of the same order. The difference in electricity comes mainly from loads that the virtual floor does not have: servers, central ventilation, lifts, kitchens and corridor lights. Our percentages are therefore valid for the loads that EcoTwin controls, and the share of the total bill of a real building would be smaller.
+
+\section{Live System Tests}
+
+The whole system was run live: simulator, brain, bridge, dashboard and Wokwi board together, at 10 simulated minutes per real second. The tests confirmed that:
+\begin{itemize}
+  \item the rules, pre-heating and window rule appear on the dashboard with their reasons;
+  \item a motion in the Wokwi room marks the Manager room as occupied within one second, R4 switches the light and air conditioner on, and the board's relays follow; after the person leaves, R1 switches them off again;
+  \item the 18 LEDs of the board show exactly the light and air conditioner states of rooms 1--9 stored by the brain;
+  \item when the board goes offline, the Manager room is simulated again automatically.
+\end{itemize}
+One problem was found and fixed: the AI libraries used all processor cores in a busy-wait loop, which slowed the browser-based Wokwi simulation. Limiting them to one thread reduced the brain's processor use from about 1,200\% to about 7\%.
+
+\section{Errors Found During Testing}
+
+Testing found several errors, which were fixed before the final experiments were run again:
+\begin{itemize}
+  \item \textbf{Measurement:} daylight was calculated one minute late, so people at 17:00 were counted as ``in the dark''. After the fix, the baseline has no dark minutes; energy and cost did not change.
+  \item \textbf{Rule order:} the window rule switched the air conditioner back on only if the motion sensor saw people, before the second opinion was asked. People sitting still stayed in a cold room. The second opinion now runs first.
+  \item \textbf{Counting:} EV charging on Friday night continued after midnight but was not counted. Flexible loads are now counted until Saturday morning, which lowered the reported weekly saving of that version from 982 to 909~TL.
+\end{itemize}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Discussion}\label{ch:discussion}
+
+\section{What the Results Mean}
+
+The first versions of our virtual building used guessed behaviour, and they showed a 12\% energy saving. After we calibrated the occupants on real office data, the energy saving fell to about 2\%. Real people rarely leave lights on (3\%), and rooms cool down slowly, so there is little waste to remove. We think this honest result is more useful than a large guessed one. The money saving, however, stays large, because the tariff makes \emph{when} energy is used more important than \emph{how much}.
+
+The second lesson is that energy saving and comfort can conflict. A simple rule system saves the most energy but makes people sit in cold rooms. Adding a prediction of arrivals solves this, and it is the main reason to use AI in EcoTwin.
+
+\section{Limitations}
+
+\begin{itemize}
+  \item \textbf{Simulation only.} The system was not tested in a real building. The same firmware can run on a real ESP32, but real sensors are noisier.
+  \item \textbf{Flexible loads are a scenario.} Most of the money saving comes from the EVs, the water heater and the dishwasher. A building without such loads would save much less money.
+  \item \textbf{Missing loads.} The virtual floor has no servers, central ventilation or lifts, so the saving in a real total bill would be smaller.
+  \item \textbf{Summer comfort.} In the hottest afternoons, a 3.5~kW air conditioner cannot always keep the room below 26~°C, in all set-ups.
+  \item \textbf{Assumptions.} The ``air conditioner left on'' share and the Turkish office hours come from secondary or no data; the sensitivity tests show that they do not change the conclusions.
+  \item \textbf{Tariff.} We use the 2026 three-time prices without taxes; prices change during the year.
+\end{itemize}
+
+\section{Cost of a Real Installation}
+
+The parts of the board (ESP32, DHT22, PIR, LDR, window contact, two relays) are common low-cost hobby parts, and the software uses only free tools (Mosquitto, Python, PuLP, Streamlit). A real installation would also need relays rated for mains power and a qualified electrician; we did not price these parts in detail.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Conclusion}\label{ch:conclusion}
+
+\section{Summary}
+
+We built EcoTwin, a low-cost IoT and AI system for building energy management, and tested it on a fully virtual testbed: an ESP32 board in Wokwi and a ten-room office floor in Istanbul whose values come from real office data, Turkish climate data and standards. All six objectives of the project were met. In ten simulated buildings, EcoTwin reduced the electricity bill by 35.3\% and the peak demand by 36\%, and it saved about 27,100~TL over a year, without missing any deadline. The energy saving was small (2\%), because real occupants waste little. Rules alone saved more energy but worsened comfort; with AI pre-heating, EcoTwin had 15\% fewer uncomfortable hours than a building without any system. Every decision is shown on a live dashboard with its reason, and the Wokwi board works as a real room of the digital twin.
+
+\section{Future Work}
+
+\begin{itemize}
+  \item Install the board in a real room and compare the simulator with measurements.
+  \item Add servers, ventilation and other loads, and use real building meter data.
+  \item Use hourly market prices and solar generation in the planning model.
+  \item Learn each room's thermal behaviour online, so pre-heating starts exactly on time.
+  \item Connect the system to the meeting calendar, and add a low-cost CO$_2$ sensor to detect people who sit still.
+\end{itemize}
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

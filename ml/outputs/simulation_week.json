@@ -1,0 +1,124 @@
+{
+  "days": 5,
+  "seed": 42,
+  "rooms": 10,
+  "baseline": {
+    "kwh": 588.5833333330211,
+    "cost_tl": 2620.013783333169,
+    "kwh_by_band": {
+      "night": 87.893333333324,
+      "day": 406.50833333319986,
+      "peak": 94.18166666666272
+    },
+    "light_on_in_empty_room_h": 202.53333333333333,
+    "ac_on_with_window_open_h": 35.96666666666667,
+    "occupied_dark_minutes": 0,
+    "occupied_below_20C_h": 88.86666666666666,
+    "n_decisions": 0,
+    "decisions_by_rule": {},
+    "example_decisions": []
+  },
+  "ecotwin": {
+    "kwh": 373.1816666665775,
+    "cost_tl": 1714.3100333333475,
+    "kwh_by_band": {
+      "night": 0.0,
+      "day": 328.61499999995556,
+      "peak": 44.566666666667
+    },
+    "light_on_in_empty_room_h": 3.4166666666666665,
+    "ac_on_with_window_open_h": 1.3833333333333333,
+    "occupied_dark_minutes": 35,
+    "occupied_below_20C_h": 154.03333333333333,
+    "n_decisions": 256,
+    "decisions_by_rule": {
+      "R3": 162,
+      "R1": 94
+    },
+    "example_decisions": [
+      {
+        "minute": 574,
+        "clock": "Mon 09:34",
+        "room": "R05",
+        "name": "Office 5",
+        "rule": "R3",
+        "action": "AC OFF",
+        "reason": "Window is open, heating would be wasted",
+        "power_kw": 1.5
+      },
+      {
+        "minute": 589,
+        "clock": "Mon 09:49",
+        "room": "R02",
+        "name": "Office 2",
+        "rule": "R3",
+        "action": "AC OFF",
+        "reason": "Window is open, heating would be wasted",
+        "power_kw": 1.5
+      },
+      {
+        "minute": 603,
+        "clock": "Mon 10:03",
+        "room": "R05",
+        "name": "Office 5",
+        "rule": "R3",
+        "action": "AC ON",
+        "reason": "Window closed again, people are in the room",
+        "power_kw": -1.5
+      },
+      {
+        "minute": 616,
+        "clock": "Mon 10:16",
+        "room": "R03",
+        "name": "Office 3",
+        "rule": "R3",
+        "action": "AC OFF",
+        "reason": "Window is open, heating would be wasted",
+        "power_kw": 1.5
+      },
+      {
+        "minute": 623,
+        "clock": "Mon 10:23",
+        "room": "R02",
+        "name": "Office 2",
+        "rule": "R3",
+        "action": "AC ON",
+        "reason": "Window closed again, people are in the room",
+        "power_kw": -1.5
+      },
+      {
+        "minute": 638,
+        "clock": "Mon 10:38",
+        "room": "R03",
+        "name": "Office 3",
+        "rule": "R3",
+        "action": "AC ON",
+        "reason": "Window closed again, people are in the room",
+        "power_kw": -1.5
+      },
+      {
+        "minute": 647,
+        "clock": "Mon 10:47",
+        "room": "R06",
+        "name": "Office 6",
+        "rule": "R1",
+        "action": "LIGHT OFF",
+        "reason": "No motion for 15 min, room is empty",
+        "power_kw": 0.2
+      },
+      {
+        "minute": 648,
+        "clock": "Mon 10:48",
+        "room": "R09",
+        "name": "Lab",
+        "rule": "R1",
+        "action": "LIGHT OFF",
+        "reason": "No motion for 15 min, room is empty",
+        "power_kw": 0.2
+      }
+    ]
+  },
+  "energy_saving_pct": 36.59663032703801,
+  "cost_saving_pct": 34.56866356052485,
+  "cost_saving_tl": 905.7037499998216
+}

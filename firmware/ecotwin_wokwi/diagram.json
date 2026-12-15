@@ -1,0 +1,817 @@
+{
+  "version": 1,
+  "author": "EcoTwin team",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 280,
+      "left": 420,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": 20,
+      "left": 40,
+      "attrs": {
+        "temperature": "18",
+        "humidity": "40"
+      }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": 30,
+      "left": 150,
+      "attrs": {
+        "delayTime": "3"
+      }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 200,
+      "left": 20,
+      "attrs": {
+        "lux": "100"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "win1",
+      "top": 280,
+      "left": 80,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "rl1",
+      "top": 380,
+      "left": 20,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "ra1",
+      "top": 480,
+      "left": 20,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledl1",
+      "top": 360,
+      "left": 190,
+      "attrs": {
+        "color": "yellow",
+        "label": "Manager"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "leda1",
+      "top": 460,
+      "left": 190,
+      "attrs": {
+        "color": "blue",
+        "label": "AC"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rsl1",
+      "top": 420,
+      "left": 220,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rsa1",
+      "top": 520,
+      "left": 220,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ml1",
+      "top": 20,
+      "left": 640,
+      "attrs": {
+        "color": "yellow",
+        "label": "Office 1"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ma1",
+      "top": 20,
+      "left": 680,
+      "attrs": {
+        "color": "blue",
+        "label": "AC"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ml2",
+      "top": 20,
+      "left": 750,
+      "attrs": {
+        "color": "yellow",
+        "label": "Office 2"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ma2",
+      "top": 20,
+      "left": 790,
+      "attrs": {
+        "color": "blue",
+        "label": "AC"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ml3",
+      "top": 20,
+      "left": 860,
+      "attrs": {
+        "color": "yellow",
+        "label": "Office 3"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ma3",
+      "top": 20,
+      "left": 900,
+      "attrs": {
+        "color": "blue",
+        "label": "AC"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ml4",
+      "top": 140,
+      "left": 640,
+      "attrs": {
+        "color": "yellow",
+        "label": "Office 4"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ma4",
+      "top": 140,
+      "left": 680,
+      "attrs": {
+        "color": "blue",
+        "label": "AC"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ml5",
+      "top": 140,
+      "left": 750,
+      "attrs": {
+        "color": "yellow",
+        "label": "Office 5"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ma5",
+      "top": 140,
+      "left": 790,
+      "attrs": {
+        "color": "blue",
+        "label": "AC"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ml6",
+      "top": 140,
+      "left": 860,
+      "attrs": {
+        "color": "yellow",
+        "label": "Office 6"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ma6",
+      "top": 140,
+      "left": 900,
+      "attrs": {
+        "color": "blue",
+        "label": "AC"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ml7",
+      "top": 260,
+      "left": 640,
+      "attrs": {
+        "color": "yellow",
+        "label": "Meeting A"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ma7",
+      "top": 260,
+      "left": 680,
+      "attrs": {
+        "color": "blue",
+        "label": "AC"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ml8",
+      "top": 260,
+      "left": 750,
+      "attrs": {
+        "color": "yellow",
+        "label": "Meeting B"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ma8",
+      "top": 260,
+      "left": 790,
+      "attrs": {
+        "color": "blue",
+        "label": "AC"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ml9",
+      "top": 260,
+      "left": 860,
+      "attrs": {
+        "color": "yellow",
+        "label": "Lab"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ma9",
+      "top": 260,
+      "left": 900,
+      "attrs": {
+        "color": "blue",
+        "label": "AC"
+      }
+    },
+    {
+      "type": "wokwi-74hc595",
+      "id": "sr1",
+      "top": 420,
+      "left": 640,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-74hc595",
+      "id": "sr2",
+      "top": 420,
+      "left": 750,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-74hc595",
+      "id": "sr3",
+      "top": 420,
+      "left": 860,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "dht1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "dht1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dht1:SDA",
+      "esp:16",
+      "green",
+      []
+    ],
+    [
+      "pir1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "pir1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pir1:OUT",
+      "esp:27",
+      "orange",
+      []
+    ],
+    [
+      "ldr1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "ldr1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ldr1:AO",
+      "esp:34",
+      "purple",
+      []
+    ],
+    [
+      "win1:1",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "win1:3",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "win1:2",
+      "esp:25",
+      "cyan",
+      []
+    ],
+    [
+      "rl1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "rl1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rl1:IN",
+      "esp:23",
+      "yellow",
+      []
+    ],
+    [
+      "ra1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "ra1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ra1:IN",
+      "esp:19",
+      "blue",
+      []
+    ],
+    [
+      "rl1:COM",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "rl1:NO",
+      "ledl1:A",
+      "yellow",
+      []
+    ],
+    [
+      "ledl1:C",
+      "rsl1:1",
+      "black",
+      []
+    ],
+    [
+      "rsl1:2",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ra1:COM",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "ra1:NO",
+      "leda1:A",
+      "blue",
+      []
+    ],
+    [
+      "leda1:C",
+      "rsa1:1",
+      "black",
+      []
+    ],
+    [
+      "rsa1:2",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "sr1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "sr1:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr1:MR",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "sr1:OE",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr1:SHCP",
+      "esp:18",
+      "orange",
+      []
+    ],
+    [
+      "sr1:STCP",
+      "esp:5",
+      "violet",
+      []
+    ],
+    [
+      "sr1:DS",
+      "esp:13",
+      "green",
+      []
+    ],
+    [
+      "sr2:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "sr2:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr2:MR",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "sr2:OE",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr2:SHCP",
+      "esp:18",
+      "orange",
+      []
+    ],
+    [
+      "sr2:STCP",
+      "esp:5",
+      "violet",
+      []
+    ],
+    [
+      "sr2:DS",
+      "sr1:Q7S",
+      "green",
+      []
+    ],
+    [
+      "sr3:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "sr3:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr3:MR",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "sr3:OE",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr3:SHCP",
+      "esp:18",
+      "orange",
+      []
+    ],
+    [
+      "sr3:STCP",
+      "esp:5",
+      "violet",
+      []
+    ],
+    [
+      "sr3:DS",
+      "sr2:Q7S",
+      "green",
+      []
+    ],
+    [
+      "sr1:Q0",
+      "ml1:A",
+      "yellow",
+      []
+    ],
+    [
+      "ml1:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr1:Q1",
+      "ma1:A",
+      "blue",
+      []
+    ],
+    [
+      "ma1:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr1:Q2",
+      "ml2:A",
+      "yellow",
+      []
+    ],
+    [
+      "ml2:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr1:Q3",
+      "ma2:A",
+      "blue",
+      []
+    ],
+    [
+      "ma2:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr1:Q4",
+      "ml3:A",
+      "yellow",
+      []
+    ],
+    [
+      "ml3:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr1:Q5",
+      "ma3:A",
+      "blue",
+      []
+    ],
+    [
+      "ma3:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr1:Q6",
+      "ml4:A",
+      "yellow",
+      []
+    ],
+    [
+      "ml4:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr1:Q7",
+      "ma4:A",
+      "blue",
+      []
+    ],
+    [
+      "ma4:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr2:Q0",
+      "ml5:A",
+      "yellow",
+      []
+    ],
+    [
+      "ml5:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr2:Q1",
+      "ma5:A",
+      "blue",
+      []
+    ],
+    [
+      "ma5:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr2:Q2",
+      "ml6:A",
+      "yellow",
+      []
+    ],
+    [
+      "ml6:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr2:Q3",
+      "ma6:A",
+      "blue",
+      []
+    ],
+    [
+      "ma6:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr2:Q4",
+      "ml7:A",
+      "yellow",
+      []
+    ],
+    [
+      "ml7:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr2:Q5",
+      "ma7:A",
+      "blue",
+      []
+    ],
+    [
+      "ma7:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr2:Q6",
+      "ml8:A",
+      "yellow",
+      []
+    ],
+    [
+      "ml8:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr2:Q7",
+      "ma8:A",
+      "blue",
+      []
+    ],
+    [
+      "ma8:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr3:Q0",
+      "ml9:A",
+      "yellow",
+      []
+    ],
+    [
+      "ml9:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sr3:Q1",
+      "ma9:A",
+      "blue",
+      []
+    ],
+    [
+      "ma9:C",
+      "esp:GND.2",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

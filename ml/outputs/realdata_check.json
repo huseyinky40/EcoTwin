@@ -1,0 +1,98 @@
+{
+  "uci_real": {
+    "humidity_trend": {
+      "all": {
+        "balanced_accuracy": 0.7953259183656372,
+        "recall": 0.662019721183271,
+        "precision": 0.7434135166093929,
+        "f1": 0.7003597122302159,
+        "n": 12357,
+        "occupied_share": 0.23800275147689567
+      },
+      "work_hours": {
+        "balanced_accuracy": 0.7389918620217149,
+        "recall": 0.6607019958706125,
+        "precision": 0.9043805934997645,
+        "f1": 0.7635712865380792,
+        "n": 4017,
+        "occupied_share": 0.7234254418720438
+      }
+    },
+    "humidity_co2_trend": {
+      "all": {
+        "balanced_accuracy": 0.8925983668620796,
+        "recall": 0.8775926555593335,
+        "precision": 0.7478991596638656,
+        "f1": 0.8075719649561952,
+        "n": 12357,
+        "occupied_share": 0.23800275147689567
+      },
+      "work_hours": {
+        "balanced_accuracy": 0.7363992249190507,
+        "recall": 0.8778389538885065,
+        "precision": 0.850049983338887,
+        "f1": 0.8637210089724057,
+        "n": 4017,
+        "occupied_share": 0.7234254418720438
+      }
+    },
+    "humidity_rise_30min_after_arrival_pct": 0.5027083333333273
+  },
+  "simulator": {
+    "sim_humidity_trend_on_sim": {
+      "all": {
+        "balanced_accuracy": 0.8739646996829092,
+        "recall": 0.7877664504170528,
+        "precision": 0.8200675349734684,
+        "f1": 0.8035925313164737,
+        "n": 80648,
+        "occupied_share": 0.18730780676520187
+      },
+      "work_hours": {
+        "balanced_accuracy": 0.8318535768703967,
+        "recall": 0.7943836268443598,
+        "precision": 0.884338808568617,
+        "f1": 0.8369510709936242,
+        "n": 26400,
+        "occupied_share": 0.5570833333333334
+      }
+    },
+    "sim_trained_on_real_data": {
+      "all": {
+        "balanced_accuracy": 0.7197370467971493,
+        "recall": 0.560013600816049,
+        "precision": 0.592020129403307,
+        "f1": 0.5755722523152192,
+        "n": 12357,
+        "occupied_share": 0.23800275147689567
+      },
+      "work_hours": {
+        "balanced_accuracy": 0.6397358765470491,
+        "recall": 0.5584996558843771,
+        "precision": 0.8396275219865494,
+        "f1": 0.6707997520148791,
+        "n": 4017,
+        "occupied_share": 0.7234254418720438
+      }
+    },
+    "humidity_rise_30min_after_arrival_pct": 0.3346607990026058
+  },
+  "second_opinion_ablation": {
+    "with_humidity": {
+      "balanced_accuracy": 0.596381654044757,
+      "recall": 0.19310344827586207,
+      "precision": 0.5,
+      "f1": 0.27860696517412936,
+      "n": 82464,
+      "occupied_share": 0.0017583430345362826
+    },
+    "motion_history_only": {
+      "balanced_accuracy": 0.49988459529391754,
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "n": 82464,
+      "occupied_share": 0.0017583430345362826
+    }
+  }
+}

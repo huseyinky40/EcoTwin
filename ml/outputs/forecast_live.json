@@ -1,0 +1,13 @@
+{
+  "model": {
+    "MAE_kWh": 0.28030353637648336,
+    "CV_RMSE_pct": 74.5335903411708,
+    "NMBE_pct": -1.8065038215210676
+  },
+  "persistence_yesterday": {
+    "MAE_kWh": 0.39623232536278236,
+    "CV_RMSE_pct": 124.28223847546091,
+    "NMBE_pct": 0.0
+  },
+  "test": "week 4, 24-hour-ahead forecast made at each midnight"
+}

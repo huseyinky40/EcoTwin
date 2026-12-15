@@ -1,0 +1,80 @@
+{
+  "solver_status": "Optimal",
+  "tariff_TL_per_kWh": {
+    "day": 4.38,
+    "peak": 6.17,
+    "night": 2.94
+  },
+  "power_limit_kW": 5.0,
+  "appliances": {
+    "EV charging": {
+      "power": 3.7,
+      "hours": 4,
+      "request": 18,
+      "deadline": 7,
+      "interruptible": true
+    },
+    "Water heater": {
+      "power": 2.0,
+      "hours": 2,
+      "request": 17,
+      "deadline": 7,
+      "interruptible": true
+    },
+    "Dishwasher": {
+      "power": 1.2,
+      "hours": 2,
+      "request": 20,
+      "deadline": 7,
+      "interruptible": false
+    },
+    "Washing machine": {
+      "power": 0.9,
+      "hours": 2,
+      "request": 18,
+      "deadline": 8,
+      "interruptible": false
+    }
+  },
+  "baseline": {
+    "total_cost_TL": 209.6004377979798,
+    "flexible_cost_TL": 141.91,
+    "total_energy_kWh": 37.477298989899,
+    "flexible_energy_kWh": 23.0,
+    "peak_demand_kW": 7.802700000000001,
+    "flexible_energy_in_peak_band_pct": 100.0,
+    "power_limit_violations_h": 4
+  },
+  "ecotwin_milp": {
+    "total_cost_TL": 135.31043779797977,
+    "flexible_cost_TL": 67.62,
+    "total_energy_kWh": 37.47729898989898,
+    "flexible_energy_kWh": 23.0,
+    "peak_demand_kW": 4.898585858585859,
+    "flexible_energy_in_peak_band_pct": 0.0,
+    "power_limit_violations_h": 0
+  },
+  "daily_saving_TL": 74.29000000000002,
+  "daily_saving_pct_of_total_bill": 35.44362825787764,
+  "flexible_cost_saving_pct": 52.35008103727714,
+  "schedule_clock_hours": {
+    "EV charging": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "Water heater": [
+      23,
+      5
+    ],
+    "Dishwasher": [
+      22,
+      23
+    ],
+    "Washing machine": [
+      3,
+      4
+    ]
+  }
+}

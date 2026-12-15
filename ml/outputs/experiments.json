@@ -1,0 +1,1294 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "test_week": 4,
+  "weeks_per_year": 50,
+  "absolute": {
+    "baseline": {
+      "energy_kwh": {
+        "mean": 275.5918118830094,
+        "sd": 5.223450278814465,
+        "min": 267.36156167419847,
+        "max": 284.17882076731763
+      },
+      "cost_tl": {
+        "mean": 1512.2741107078477,
+        "sd": 21.423062684761977,
+        "min": 1477.1032706937447,
+        "max": 1545.3648454564413
+      },
+      "plug_energy_kwh": {
+        "mean": 34.12152333333273,
+        "sd": 1.676953546553006,
+        "min": 31.837399999999256,
+        "max": 36.620966666666135
+      },
+      "plug_cost_tl": {
+        "mean": 156.1588984666662,
+        "sd": 7.153737595256885,
+        "min": 146.32414066666666,
+        "max": 166.14430933333435
+      },
+      "co2_kg": {
+        "mean": 127.32341708995037,
+        "sd": 2.413234028812284,
+        "min": 123.5210414934797,
+        "max": 131.29061519450076
+      },
+      "peak_hourly_kw": {
+        "mean": 11.609521658274002,
+        "sd": 0.16569748989716446,
+        "min": 11.381613566605438,
+        "max": 11.854257958548002
+      },
+      "occupied_below_20C_h": {
+        "mean": 8.671666666666667,
+        "sd": 1.723978495182539,
+        "min": 6.25,
+        "max": 11.783333333333333
+      },
+      "occupied_above_26C_h": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "occupied_in_dark_min": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "flex_unmet_min": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "rules_only": {
+      "energy_kwh": {
+        "mean": 262.7194036283553,
+        "sd": 4.237157400444655,
+        "min": 256.40559663369254,
+        "max": 269.33662330047247
+      },
+      "cost_tl": {
+        "mean": 1459.412835601331,
+        "sd": 18.550899087896887,
+        "min": 1429.5371591550702,
+        "max": 1487.3912293638723
+      },
+      "plug_energy_kwh": {
+        "mean": 34.12152333333273,
+        "sd": 1.676953546553006,
+        "min": 31.837399999999256,
+        "max": 36.620966666666135
+      },
+      "plug_cost_tl": {
+        "mean": 156.1588984666662,
+        "sd": 7.153737595256885,
+        "min": 146.32414066666666,
+        "max": 166.14430933333435
+      },
+      "co2_kg": {
+        "mean": 121.37636447630015,
+        "sd": 1.9575667190054313,
+        "min": 118.45938564476596,
+        "max": 124.43351996481829
+      },
+      "peak_hourly_kw": {
+        "mean": 11.556050451921896,
+        "sd": 0.18848506677202437,
+        "min": 11.329476537048171,
+        "max": 11.868393337084454
+      },
+      "occupied_below_20C_h": {
+        "mean": 20.174999999999997,
+        "sd": 3.676075890214631,
+        "min": 15.166666666666666,
+        "max": 27.033333333333335
+      },
+      "occupied_above_26C_h": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "occupied_in_dark_min": {
+        "mean": 8.7,
+        "sd": 2.6687491868330793,
+        "min": 4.0,
+        "max": 13.0
+      },
+      "flex_unmet_min": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "ecotwin": {
+      "energy_kwh": {
+        "mean": 272.1042570411058,
+        "sd": 3.874560824012459,
+        "min": 266.29927760648957,
+        "max": 278.90307881685595
+      },
+      "cost_tl": {
+        "mean": 1499.717851843508,
+        "sd": 17.359558804528966,
+        "min": 1472.283913964727,
+        "max": 1526.9369193589746
+      },
+      "plug_energy_kwh": {
+        "mean": 34.12152333333273,
+        "sd": 1.676953546553006,
+        "min": 31.837399999999256,
+        "max": 36.620966666666135
+      },
+      "plug_cost_tl": {
+        "mean": 156.1588984666662,
+        "sd": 7.153737595256885,
+        "min": 146.32414066666666,
+        "max": 166.14430933333435
+      },
+      "co2_kg": {
+        "mean": 125.71216675299088,
+        "sd": 1.790047100693753,
+        "min": 123.03026625419818,
+        "max": 128.85322241338744
+      },
+      "peak_hourly_kw": {
+        "mean": 11.53748536795923,
+        "sd": 0.17851543637793738,
+        "min": 11.323966666666662,
+        "max": 11.801403857892378
+      },
+      "occupied_below_20C_h": {
+        "mean": 8.965,
+        "sd": 1.8616574654104658,
+        "min": 5.616666666666666,
+        "max": 11.583333333333334
+      },
+      "occupied_above_26C_h": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "occupied_in_dark_min": {
+        "mean": 7.9,
+        "sd": 2.6436506745197805,
+        "min": 3.0,
+        "max": 12.0
+      },
+      "flex_unmet_min": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "ecotwin_tariff": {
+      "energy_kwh": {
+        "mean": 272.10425704110844,
+        "sd": 3.8745608240130194,
+        "min": 266.29927760649076,
+        "max": 278.9030788168582
+      },
+      "cost_tl": {
+        "mean": 979.0687685101191,
+        "sd": 17.359558804522102,
+        "min": 951.63483063135,
+        "max": 1006.2878360255808
+      },
+      "plug_energy_kwh": {
+        "mean": 34.12152333333273,
+        "sd": 1.676953546553006,
+        "min": 31.837399999999256,
+        "max": 36.620966666666135
+      },
+      "plug_cost_tl": {
+        "mean": 156.1588984666662,
+        "sd": 7.153737595256885,
+        "min": 146.32414066666666,
+        "max": 166.14430933333435
+      },
+      "co2_kg": {
+        "mean": 125.71216675299209,
+        "sd": 1.7900471006940113,
+        "min": 123.03026625419874,
+        "max": 128.8532224133885
+      },
+      "peak_hourly_kw": {
+        "mean": 7.389890537760275,
+        "sd": 0.11762453444957133,
+        "min": 7.3383333333333285,
+        "max": 7.695745442153942
+      },
+      "occupied_below_20C_h": {
+        "mean": 8.965,
+        "sd": 1.8616574654104658,
+        "min": 5.616666666666666,
+        "max": 11.583333333333334
+      },
+      "occupied_above_26C_h": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "occupied_in_dark_min": {
+        "mean": 7.9,
+        "sd": 2.6436506745197805,
+        "min": 3.0,
+        "max": 12.0
+      },
+      "flex_unmet_min": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "ecotwin_tariff_no2nd": {
+      "energy_kwh": {
+        "mean": 272.03638797542885,
+        "sd": 3.883189020593167,
+        "min": 266.2991370376228,
+        "max": 278.9011560342141
+      },
+      "cost_tl": {
+        "mean": 978.771429347669,
+        "sd": 17.461214106798952,
+        "min": 951.634215318429,
+        "max": 1006.2793655071833
+      },
+      "plug_energy_kwh": {
+        "mean": 34.12152333333273,
+        "sd": 1.676953546553006,
+        "min": 31.837399999999256,
+        "max": 36.620966666666135
+      },
+      "plug_cost_tl": {
+        "mean": 156.1588984666662,
+        "sd": 7.153737595256885,
+        "min": 146.32414066666666,
+        "max": 166.14430933333435
+      },
+      "co2_kg": {
+        "mean": 125.68081124464811,
+        "sd": 1.7940333275140425,
+        "min": 123.03020131138175,
+        "max": 128.85233408780692
+      },
+      "peak_hourly_kw": {
+        "mean": 7.389890536881471,
+        "sd": 0.11762453191107583,
+        "min": 7.3383333333333285,
+        "max": 7.695745433368636
+      },
+      "occupied_below_20C_h": {
+        "mean": 8.963333333333333,
+        "sd": 1.8649926356058886,
+        "min": 5.6,
+        "max": 11.583333333333334
+      },
+      "occupied_above_26C_h": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "occupied_in_dark_min": {
+        "mean": 8.7,
+        "sd": 2.6687491868330793,
+        "min": 4.0,
+        "max": 13.0
+      },
+      "flex_unmet_min": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "savings": {
+    "rules_only": {
+      "energy_pct": {
+        "mean": 4.660225003840082,
+        "sd": 1.1590777397820686,
+        "min": 3.0083031327398313,
+        "max": 6.510277376060891
+      },
+      "cost_pct": {
+        "mean": 3.489806148995143,
+        "sd": 0.9198193017076786,
+        "min": 2.2578908062524716,
+        "max": 5.108666333129275
+      },
+      "controlled_energy_pct": {
+        "mean": 5.31777568749825,
+        "sd": 1.3208341643521675,
+        "min": 3.4279526366171487,
+        "max": 7.410945829763794
+      },
+      "controlled_cost_pct": {
+        "mean": 3.891034178983321,
+        "sd": 1.0241823888267163,
+        "min": 2.5123201595447786,
+        "max": 5.6831117130974445
+      },
+      "tl_per_week": {
+        "mean": 52.86127510651695,
+        "sd": 14.368167092725907,
+        "min": 33.351378947848616,
+        "max": 78.3952939961373
+      },
+      "kwh_per_week": {
+        "mean": 12.872408254654095,
+        "sd": 3.3453938298063557,
+        "min": 8.043046235587042,
+        "max": 18.282070543846146
+      },
+      "co2_kg_per_week": {
+        "mean": 5.947052613650191,
+        "sd": 1.5455719493705369,
+        "min": 3.715887360841208,
+        "max": 8.446316591256917
+      },
+      "seeds_with_cost_saving": 10
+    },
+    "ecotwin": {
+      "energy_pct": {
+        "mean": 1.2506596063914865,
+        "sd": 1.3097195836375253,
+        "min": -0.7769851230667646,
+        "max": 3.536525396138823
+      },
+      "cost_pct": {
+        "mean": 0.8224170690446719,
+        "sd": 1.03385299510616,
+        "min": -0.6937358494557566,
+        "max": 2.784846843331179
+      },
+      "controlled_energy_pct": {
+        "mean": 1.427106268577636,
+        "sd": 1.4950945730817677,
+        "min": -0.8853722792234953,
+        "max": 4.025788245634898
+      },
+      "controlled_cost_pct": {
+        "mean": 0.9168070815287676,
+        "sd": 1.152601886209388,
+        "min": -0.7719091442155879,
+        "max": 3.0979897066057527
+      },
+      "tl_per_week": {
+        "mean": 12.556258864339885,
+        "sd": 15.819300826507604,
+        "min": -10.247194922285871,
+        "max": 42.735006121144124
+      },
+      "kwh_per_week": {
+        "mean": 3.4875548419035907,
+        "sd": 3.6692768229924635,
+        "min": -2.0773595590075047,
+        "max": 9.931221519079656
+      },
+      "co2_kg_per_week": {
+        "mean": 1.611250336959462,
+        "sd": 1.6952058922225195,
+        "min": -0.9597401162614716,
+        "max": 4.588224341814808
+      },
+      "seeds_with_cost_saving": 7
+    },
+    "ecotwin_tariff": {
+      "energy_pct": {
+        "mean": 1.2506596063905395,
+        "sd": 1.3097195836374707,
+        "min": -0.7769851230664759,
+        "max": 3.536525396138779
+      },
+      "cost_pct": {
+        "mean": 35.25687744446983,
+        "sd": 0.8402426107741451,
+        "min": 34.0182505606523,
+        "max": 36.713190087134976
+      },
+      "controlled_energy_pct": {
+        "mean": 1.4271062685765568,
+        "sd": 1.4950945730817096,
+        "min": -0.8853722792231622,
+        "max": 4.025788245634853
+      },
+      "controlled_cost_pct": {
+        "mean": 39.31436102427704,
+        "sd": 0.8732675476269666,
+        "min": 38.10597643716176,
+        "max": 40.84141476540041
+      },
+      "tl_per_week": {
+        "mean": 533.2053421977288,
+        "sd": 15.819300826513429,
+        "min": 510.4018884110851,
+        "max": 563.3840894545243
+      },
+      "kwh_per_week": {
+        "mean": 3.487554841900976,
+        "sd": 3.66927682299231,
+        "min": -2.077359559006709,
+        "max": 9.931221519079543
+      },
+      "co2_kg_per_week": {
+        "mean": 1.611250336958254,
+        "sd": 1.6952058922224476,
+        "min": -0.9597401162611021,
+        "max": 4.588224341814751
+      },
+      "seeds_with_cost_saving": 10
+    },
+    "ecotwin_tariff_no2nd": {
+      "energy_pct": {
+        "mean": 1.2753491821476426,
+        "sd": 1.3080350168264598,
+        "min": -0.7486310591326539,
+        "max": 3.538146586723656
+      },
+      "cost_pct": {
+        "mean": 35.276614670077464,
+        "sd": 0.8430518140996907,
+        "min": 34.0188059679647,
+        "max": 36.714489340259234
+      },
+      "controlled_energy_pct": {
+        "mean": 1.4552848868837842,
+        "sd": 1.493191487149265,
+        "min": -0.8530629061540118,
+        "max": 4.027633720859669
+      },
+      "controlled_cost_pct": {
+        "mean": 39.33635234842936,
+        "sd": 0.8757634809549677,
+        "min": 38.10698270142011,
+        "max": 40.842860113396796
+      },
+      "tl_per_week": {
+        "mean": 533.5026813601785,
+        "sd": 15.811940188703206,
+        "min": 510.7339268793079,
+        "max": 563.4040272081395
+      },
+      "kwh_per_week": {
+        "mean": 3.5554239075805527,
+        "sd": 3.664499462036988,
+        "min": -2.0015516908751465,
+        "max": 9.935774123972635
+      },
+      "co2_kg_per_week": {
+        "mean": 1.6426058453022165,
+        "sd": 1.6929987514610856,
+        "min": -0.9247168811843096,
+        "max": 4.590327645275352
+      },
+      "seeds_with_cost_saving": 10
+    }
+  },
+  "yearly": {
+    "rules_only": {
+      "kwh": 643.6204127327047,
+      "tl": 2643.0637553258475,
+      "co2_t": 0.2973526306825096
+    },
+    "ecotwin": {
+      "kwh": 174.37774209517954,
+      "tl": 627.8129432169942,
+      "co2_t": 0.0805625168479731
+    },
+    "ecotwin_tariff": {
+      "kwh": 174.3777420950488,
+      "tl": 26660.267109886438,
+      "co2_t": 0.0805625168479127
+    },
+    "ecotwin_tariff_no2nd": {
+      "kwh": 177.77119537902763,
+      "tl": 26675.134068008923,
+      "co2_t": 0.08213029226511083
+    }
+  },
+  "raw": {
+    "baseline": {
+      "42": {
+        "energy_kwh": 269.8573001977869,
+        "cost_tl": 1484.000792453162,
+        "co2_kg": 124.67407269137756,
+        "plug_energy_kwh": 31.95313333333303,
+        "plug_cost_tl": 146.32414066666666,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.569404771536105,
+        "occupied_below_20C_h": 11.783333333333333,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 0,
+        "flex_unmet_min": 0
+      },
+      "43": {
+        "energy_kwh": 275.9669677436027,
+        "cost_tl": 1508.7284727804572,
+        "co2_kg": 127.49673909754446,
+        "plug_energy_kwh": 33.32116666666531,
+        "plug_cost_tl": 151.63735766666608,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.433144180123117,
+        "occupied_below_20C_h": 7.166666666666667,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 0,
+        "flex_unmet_min": 0
+      },
+      "44": {
+        "energy_kwh": 275.20607637072436,
+        "cost_tl": 1522.5928070580019,
+        "co2_kg": 127.14520728327466,
+        "plug_energy_kwh": 34.680566666665456,
+        "plug_cost_tl": 161.79938366666536,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.854257958548002,
+        "occupied_below_20C_h": 9.966666666666667,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 0,
+        "flex_unmet_min": 0
+      },
+      "45": {
+        "energy_kwh": 275.7705093024537,
+        "cost_tl": 1509.8994564180473,
+        "co2_kg": 127.40597529773362,
+        "plug_energy_kwh": 34.18076666666649,
+        "plug_cost_tl": 154.93818433333158,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.651646231969227,
+        "occupied_below_20C_h": 7.55,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 0,
+        "flex_unmet_min": 0
+      },
+      "46": {
+        "energy_kwh": 277.30689883528646,
+        "cost_tl": 1516.9622801106145,
+        "co2_kg": 128.11578726190234,
+        "plug_energy_kwh": 35.71026666666625,
+        "plug_cost_tl": 162.73573633333226,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.381613566605438,
+        "occupied_below_20C_h": 8.116666666666667,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 0,
+        "flex_unmet_min": 0
+      },
+      "47": {
+        "energy_kwh": 280.81861167807716,
+        "cost_tl": 1534.5549872331724,
+        "co2_kg": 129.73819859527165,
+        "plug_energy_kwh": 34.12849999999947,
+        "plug_cost_tl": 155.11185899999964,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.63353380191211,
+        "occupied_below_20C_h": 9.166666666666666,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 0,
+        "flex_unmet_min": 0
+      },
+      "48": {
+        "energy_kwh": 270.30308749224673,
+        "cost_tl": 1498.4339291557696,
+        "co2_kg": 124.880026421418,
+        "plug_energy_kwh": 31.837399999999256,
+        "plug_cost_tl": 148.83042533333145,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.809359057710829,
+        "occupied_below_20C_h": 7.433333333333334,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 0,
+        "flex_unmet_min": 0
+      },
+      "49": {
+        "energy_kwh": 279.14828476839983,
+        "cost_tl": 1525.1002657190668,
+        "co2_kg": 128.96650756300073,
+        "plug_energy_kwh": 36.052099999999975,
+        "plug_cost_tl": 164.47740633333615,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.688940749658805,
+        "occupied_below_20C_h": 8.633333333333333,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 0,
+        "flex_unmet_min": 0
+      },
+      "50": {
+        "energy_kwh": 267.36156167419847,
+        "cost_tl": 1477.1032706937447,
+        "co2_kg": 123.5210414934797,
+        "plug_energy_kwh": 32.73036666666585,
+        "plug_cost_tl": 149.5901819999984,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.389462749871537,
+        "occupied_below_20C_h": 10.65,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 0,
+        "flex_unmet_min": 0
+      },
+      "51": {
+        "energy_kwh": 284.17882076731763,
+        "cost_tl": 1545.3648454564413,
+        "co2_kg": 131.29061519450076,
+        "plug_energy_kwh": 36.620966666666135,
+        "plug_cost_tl": 166.14430933333435,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.683853514804841,
+        "occupied_below_20C_h": 6.25,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 0,
+        "flex_unmet_min": 0
+      }
+    },
+    "rules_only": {
+      "42": {
+        "energy_kwh": 256.40559663369254,
+        "cost_tl": 1429.5371591550702,
+        "co2_kg": 118.45938564476596,
+        "plug_energy_kwh": 31.95313333333303,
+        "plug_cost_tl": 146.32414066666666,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.555733457530454,
+        "occupied_below_20C_h": 21.233333333333334,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 9,
+        "flex_unmet_min": 0
+      },
+      "43": {
+        "energy_kwh": 262.5540622437144,
+        "cost_tl": 1455.4471303394555,
+        "co2_kg": 121.29997675659605,
+        "plug_energy_kwh": 33.32116666666531,
+        "plug_cost_tl": 151.63735766666608,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.33861666666666,
+        "occupied_below_20C_h": 20.65,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 13,
+        "flex_unmet_min": 0
+      },
+      "44": {
+        "energy_kwh": 266.6860632291428,
+        "cost_tl": 1487.3912293638723,
+        "co2_kg": 123.20896121186398,
+        "plug_energy_kwh": 34.680566666665456,
+        "plug_cost_tl": 161.79938366666536,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.868393337084454,
+        "occupied_below_20C_h": 20.416666666666668,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 7,
+        "flex_unmet_min": 0
+      },
+      "45": {
+        "energy_kwh": 262.89566511658904,
+        "cost_tl": 1455.9655992481044,
+        "co2_kg": 121.45779728386414,
+        "plug_energy_kwh": 34.18076666666649,
+        "plug_cost_tl": 154.93818433333158,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.637721703311493,
+        "occupied_below_20C_h": 16.15,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 6,
+        "flex_unmet_min": 0
+      },
+      "46": {
+        "energy_kwh": 263.19823248075534,
+        "cost_tl": 1459.9486409888777,
+        "co2_kg": 121.59758340610897,
+        "plug_energy_kwh": 35.71026666666625,
+        "plug_cost_tl": 162.73573633333226,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.329476537048171,
+        "occupied_below_20C_h": 17.966666666666665,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 4,
+        "flex_unmet_min": 0
+      },
+      "47": {
+        "energy_kwh": 262.536541134231,
+        "cost_tl": 1456.159693237035,
+        "co2_kg": 121.29188200401474,
+        "plug_energy_kwh": 34.12849999999947,
+        "plug_cost_tl": 155.11185899999964,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.509741992938288,
+        "occupied_below_20C_h": 24.616666666666667,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 12,
+        "flex_unmet_min": 0
+      },
+      "48": {
+        "energy_kwh": 257.1505727798904,
+        "cost_tl": 1445.2089058159768,
+        "co2_kg": 118.80356462430937,
+        "plug_energy_kwh": 31.837399999999256,
+        "plug_cost_tl": 148.83042533333145,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.791405356187374,
+        "occupied_below_20C_h": 15.166666666666666,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 9,
+        "flex_unmet_min": 0
+      },
+      "49": {
+        "energy_kwh": 269.33662330047247,
+        "cost_tl": 1485.7854255732038,
+        "co2_kg": 124.43351996481829,
+        "plug_energy_kwh": 36.052099999999975,
+        "plug_cost_tl": 164.47740633333615,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.694460009067008,
+        "occupied_below_20C_h": 17.583333333333332,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 8,
+        "flex_unmet_min": 0
+      },
+      "50": {
+        "energy_kwh": 259.3185154386114,
+        "cost_tl": 1443.751891745896,
+        "co2_kg": 119.80515413263849,
+        "plug_energy_kwh": 32.73036666666585,
+        "plug_cost_tl": 149.5901819999984,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.387480951067655,
+        "occupied_below_20C_h": 20.933333333333334,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 9,
+        "flex_unmet_min": 0
+      },
+      "51": {
+        "energy_kwh": 267.1121639264536,
+        "cost_tl": 1474.9326805458163,
+        "co2_kg": 123.40581973402158,
+        "plug_energy_kwh": 36.620966666666135,
+        "plug_cost_tl": 166.14430933333435,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.447474508317415,
+        "occupied_below_20C_h": 27.033333333333335,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 10,
+        "flex_unmet_min": 0
+      }
+    },
+    "ecotwin": {
+      "42": {
+        "energy_kwh": 266.29927760648957,
+        "cost_tl": 1472.283913964727,
+        "co2_kg": 123.03026625419818,
+        "plug_energy_kwh": 31.95313333333303,
+        "plug_cost_tl": 146.32414066666666,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.5816442458113,
+        "occupied_below_20C_h": 9.316666666666666,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 9,
+        "flex_unmet_min": 0
+      },
+      "43": {
+        "energy_kwh": 270.96849123553324,
+        "cost_tl": 1491.5403045792707,
+        "co2_kg": 125.18744295081636,
+        "plug_energy_kwh": 33.32116666666531,
+        "plug_cost_tl": 151.63735766666608,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.33861666666666,
+        "occupied_below_20C_h": 10.416666666666666,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 12,
+        "flex_unmet_min": 0
+      },
+      "44": {
+        "energy_kwh": 275.3706195527861,
+        "cost_tl": 1524.6982691154362,
+        "co2_kg": 127.22122623338717,
+        "plug_energy_kwh": 34.680566666665456,
+        "plug_cost_tl": 161.79938366666536,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.801403857892378,
+        "occupied_below_20C_h": 10.183333333333334,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 6,
+        "flex_unmet_min": 0
+      },
+      "45": {
+        "energy_kwh": 272.1397635103892,
+        "cost_tl": 1496.166208886312,
+        "co2_kg": 125.7285707417998,
+        "plug_energy_kwh": 34.18076666666649,
+        "plug_cost_tl": 154.93818433333158,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.617871479604016,
+        "occupied_below_20C_h": 9.2,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 5,
+        "flex_unmet_min": 0
+      },
+      "46": {
+        "energy_kwh": 272.95472651551785,
+        "cost_tl": 1501.9368250037649,
+        "co2_kg": 126.10508365016925,
+        "plug_energy_kwh": 35.71026666666625,
+        "plug_cost_tl": 162.73573633333226,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.323966666666662,
+        "occupied_below_20C_h": 6.516666666666667,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 3,
+        "flex_unmet_min": 0
+      },
+      "47": {
+        "energy_kwh": 270.8873901589975,
+        "cost_tl": 1491.8199811120282,
+        "co2_kg": 125.14997425345685,
+        "plug_energy_kwh": 34.12849999999947,
+        "plug_cost_tl": 155.11185899999964,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.499053393299373,
+        "occupied_below_20C_h": 9.966666666666667,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 10,
+        "flex_unmet_min": 0
+      },
+      "48": {
+        "energy_kwh": 267.9224097500261,
+        "cost_tl": 1490.3404728671571,
+        "co2_kg": 123.78015330451206,
+        "plug_energy_kwh": 31.837399999999256,
+        "plug_cost_tl": 148.83042533333145,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.767626542807552,
+        "occupied_below_20C_h": 5.616666666666666,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 9,
+        "flex_unmet_min": 0
+      },
+      "49": {
+        "energy_kwh": 278.90307881685595,
+        "cost_tl": 1526.9369193589746,
+        "co2_kg": 128.85322241338744,
+        "plug_energy_kwh": 36.052099999999975,
+        "plug_cost_tl": 164.47740633333615,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.680737493511034,
+        "occupied_below_20C_h": 7.483333333333333,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 7,
+        "flex_unmet_min": 0
+      },
+      "50": {
+        "energy_kwh": 269.438921233206,
+        "cost_tl": 1487.3504656160305,
+        "co2_kg": 124.48078160974117,
+        "plug_energy_kwh": 32.73036666666585,
+        "plug_cost_tl": 149.5901819999984,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.370333333333328,
+        "occupied_below_20C_h": 11.583333333333334,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 9,
+        "flex_unmet_min": 0
+      },
+      "51": {
+        "energy_kwh": 276.15789203125667,
+        "cost_tl": 1514.1051579313776,
+        "co2_kg": 127.58494611844058,
+        "plug_energy_kwh": 36.620966666666135,
+        "plug_cost_tl": 166.14430933333435,
+        "flex_energy_kwh": 161.50000000000117,
+        "flex_cost_tl": 995.4590833333509,
+        "flex_energy_in_peak_pct": 99.80908152734777,
+        "peak_hourly_kw": 11.393599999999994,
+        "occupied_below_20C_h": 9.366666666666667,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 9,
+        "flex_unmet_min": 0
+      }
+    },
+    "ecotwin_tariff": {
+      "42": {
+        "energy_kwh": 266.29927760649076,
+        "cost_tl": 951.63483063135,
+        "co2_kg": 123.03026625419874,
+        "plug_energy_kwh": 31.95313333333303,
+        "plug_cost_tl": 146.32414066666666,
+        "flex_energy_kwh": 161.5000000000015,
+        "flex_cost_tl": 474.8099999999914,
+        "flex_energy_in_peak_pct": 0.0,
+        "peak_hourly_kw": 7.3383333333333285,
+        "occupied_below_20C_h": 9.316666666666666,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 9,
+        "flex_unmet_min": 0
+      },
+      "43": {
+        "energy_kwh": 270.96849123554085,
+        "cost_tl": 970.8912212458654,
+        "co2_kg": 125.18744295081989,
+        "plug_energy_kwh": 33.32116666666531,
+        "plug_cost_tl": 151.63735766666608,
+        "flex_energy_kwh": 161.5000000000015,
+        "flex_cost_tl": 474.8099999999914,
+        "flex_energy_in_peak_pct": 0.0,
+        "peak_hourly_kw": 7.695745442153942,
+        "occupied_below_20C_h": 10.416666666666666,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 12,
+        "flex_unmet_min": 0
+      },
+      "44": {
+        "energy_kwh": 275.37061955279165,
+        "cost_tl": 1004.0491857820523,
+        "co2_kg": 127.22122623338974,
+        "plug_energy_kwh": 34.680566666665456,
+        "plug_cost_tl": 161.79938366666536,
+        "flex_energy_kwh": 161.5000000000015,
+        "flex_cost_tl": 474.8099999999914,
+        "flex_energy_in_peak_pct": 0.0,
+        "peak_hourly_kw": 7.34375688551459,
+        "occupied_below_20C_h": 10.183333333333334,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 6,
+        "flex_unmet_min": 0
+      },
+      "45": {
+        "energy_kwh": 272.1397635103885,
+        "cost_tl": 975.5171255529328,
+        "co2_kg": 125.72857074179949,
+        "plug_energy_kwh": 34.18076666666649,
+        "plug_cost_tl": 154.93818433333158,
+        "flex_energy_kwh": 161.5000000000015,
+        "flex_cost_tl": 474.8099999999914,
+        "flex_energy_in_peak_pct": 0.0,
+        "peak_hourly_kw": 7.3383333333333285,
+        "occupied_below_20C_h": 9.2,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 5,
+        "flex_unmet_min": 0
+      },
+      "46": {
+        "energy_kwh": 272.9547265155196,
+        "cost_tl": 981.2877416703601,
+        "co2_kg": 126.10508365017006,
+        "plug_energy_kwh": 35.71026666666625,
+        "plug_cost_tl": 162.73573633333226,
+        "flex_energy_kwh": 161.5000000000015,
+        "flex_cost_tl": 474.8099999999914,
+        "flex_energy_in_peak_pct": 0.0,
+        "peak_hourly_kw": 7.3383333333333285,
+        "occupied_below_20C_h": 6.516666666666667,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 3,
+        "flex_unmet_min": 0
+      },
+      "47": {
+        "energy_kwh": 270.8873901589976,
+        "cost_tl": 971.170897778648,
+        "co2_kg": 125.1499742534569,
+        "plug_energy_kwh": 34.12849999999947,
+        "plug_cost_tl": 155.11185899999964,
+        "flex_energy_kwh": 161.5000000000015,
+        "flex_cost_tl": 474.8099999999914,
+        "flex_energy_in_peak_pct": 0.0,
+        "peak_hourly_kw": 7.3383333333333285,
+        "occupied_below_20C_h": 9.966666666666667,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 10,
+        "flex_unmet_min": 0
+      },
+      "48": {
+        "energy_kwh": 267.9224097500308,
+        "cost_tl": 969.69138953378,
+        "co2_kg": 123.78015330451423,
+        "plug_energy_kwh": 31.837399999999256,
+        "plug_cost_tl": 148.83042533333145,
+        "flex_energy_kwh": 161.5000000000015,
+        "flex_cost_tl": 474.8099999999914,
+        "flex_energy_in_peak_pct": 0.0,
+        "peak_hourly_kw": 7.3383333333333285,
+        "occupied_below_20C_h": 5.616666666666666,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 9,
+        "flex_unmet_min": 0
+      },
+      "49": {
+        "energy_kwh": 278.9030788168582,
+        "cost_tl": 1006.2878360255808,
+        "co2_kg": 128.8532224133885,
+        "plug_energy_kwh": 36.052099999999975,
+        "plug_cost_tl": 164.47740633333615,
+        "flex_energy_kwh": 161.5000000000015,
+        "flex_cost_tl": 474.8099999999914,
+        "flex_energy_in_peak_pct": 0.0,
+        "peak_hourly_kw": 7.491069716600917,
+        "occupied_below_20C_h": 7.483333333333333,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 7,
+        "flex_unmet_min": 0
+      },
+      "50": {
+        "energy_kwh": 269.4389212332052,
+        "cost_tl": 966.7013822826596,
+        "co2_kg": 124.4807816097408,
+        "plug_energy_kwh": 32.73036666666585,
+        "plug_cost_tl": 149.5901819999984,
+        "flex_energy_kwh": 161.5000000000015,
+        "flex_cost_tl": 474.8099999999914,
+        "flex_energy_in_peak_pct": 0.0,
+        "peak_hourly_kw": 7.3383333333333285,
+        "occupied_below_20C_h": 11.583333333333334,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 9,
+        "flex_unmet_min": 0
+      },
+      "51": {
+        "energy_kwh": 276.15789203126104,
+        "cost_tl": 993.4560745979611,
+        "co2_kg": 127.5849461184426,
+        "plug_energy_kwh": 36.620966666666135,
+        "plug_cost_tl": 166.14430933333435,
+        "flex_energy_kwh": 161.5000000000015,
+        "flex_cost_tl": 474.8099999999914,
+        "flex_energy_in_peak_pct": 0.0,
+        "peak_hourly_kw": 7.3383333333333285,
+        "occupied_below_20C_h": 9.366666666666667,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 9,
+        "flex_unmet_min": 0
+      }
+    },
+    "ecotwin_tariff_no2nd": {
+      "42": {
+        "energy_kwh": 266.2991370376228,
+        "cost_tl": 951.634215318429,
+        "co2_kg": 123.03020131138175,
+        "plug_energy_kwh": 31.95313333333303,
+        "plug_cost_tl": 146.32414066666666,
+        "flex_energy_kwh": 161.5000000000015,
+        "flex_cost_tl": 474.8099999999914,
+        "flex_energy_in_peak_pct": 0.0,
+        "peak_hourly_kw": 7.3383333333333285,
+        "occupied_below_20C_h": 9.316666666666666,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 9,
+        "flex_unmet_min": 0
+      },
+      "43": {
+        "energy_kwh": 270.96501140203173,
+        "cost_tl": 970.8751025442344,
+        "co2_kg": 125.18583526773867,
+        "plug_energy_kwh": 33.32116666666531,
+        "plug_cost_tl": 151.63735766666608,
+        "flex_energy_kwh": 161.5000000000015,
+        "flex_cost_tl": 474.8099999999914,
+        "flex_energy_in_peak_pct": 0.0,
+        "peak_hourly_kw": 7.695745433368636,
+        "occupied_below_20C_h": 10.416666666666666,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 13,
+        "flex_unmet_min": 0
+      },
+      "44": {
+        "energy_kwh": 275.36746433584983,
+        "cost_tl": 1004.0354926042027,
+        "co2_kg": 127.21976852316263,
+        "plug_energy_kwh": 34.680566666665456,
+        "plug_cost_tl": 161.79938366666536,
+        "flex_energy_kwh": 161.5000000000015,
+        "flex_cost_tl": 474.8099999999914,
+        "flex_energy_in_peak_pct": 0.0,
+        "peak_hourly_kw": 7.343756885514586,
+        "occupied_below_20C_h": 10.183333333333334,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 7,
+        "flex_unmet_min": 0
+      },
+      "45": {
+        "energy_kwh": 271.5431287944088,
+        "cost_tl": 972.903870503217,
+        "co2_kg": 125.45292550301687,
+        "plug_energy_kwh": 34.18076666666649,
+        "plug_cost_tl": 154.93818433333158,
+        "flex_energy_kwh": 161.5000000000015,
+        "flex_cost_tl": 474.8099999999914,
+        "flex_energy_in_peak_pct": 0.0,
+        "peak_hourly_kw": 7.3383333333333285,
+        "occupied_below_20C_h": 9.2,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 6,
+        "flex_unmet_min": 0
+      },
+      "46": {
+        "energy_kwh": 272.9544560640538,
+        "cost_tl": 981.2865399469671,
+        "co2_kg": 126.10495870159285,
+        "plug_energy_kwh": 35.71026666666625,
+        "plug_cost_tl": 162.73573633333226,
+        "flex_energy_kwh": 161.5000000000015,
+        "flex_cost_tl": 474.8099999999914,
+        "flex_energy_in_peak_pct": 0.0,
+        "peak_hourly_kw": 7.3383333333333285,
+        "occupied_below_20C_h": 6.516666666666667,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 4,
+        "flex_unmet_min": 0
+      },
+      "47": {
+        "energy_kwh": 270.8828375541045,
+        "cost_tl": 971.1509600250329,
+        "co2_kg": 125.1478709499963,
+        "plug_energy_kwh": 34.12849999999947,
+        "plug_cost_tl": 155.11185899999964,
+        "flex_energy_kwh": 161.5000000000015,
+        "flex_cost_tl": 474.8099999999914,
+        "flex_energy_in_peak_pct": 0.0,
+        "peak_hourly_kw": 7.3383333333333285,
+        "occupied_below_20C_h": 9.966666666666667,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 12,
+        "flex_unmet_min": 0
+      },
+      "48": {
+        "energy_kwh": 267.9289323271205,
+        "cost_tl": 969.7199174241807,
+        "co2_kg": 123.78316673512967,
+        "plug_energy_kwh": 31.837399999999256,
+        "plug_cost_tl": 148.83042533333145,
+        "flex_energy_kwh": 161.5000000000015,
+        "flex_cost_tl": 474.8099999999914,
+        "flex_energy_in_peak_pct": 0.0,
+        "peak_hourly_kw": 7.3383333333333285,
+        "occupied_below_20C_h": 5.6,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 9,
+        "flex_unmet_min": 0
+      },
+      "49": {
+        "energy_kwh": 278.9011560342141,
+        "cost_tl": 1006.2793655071833,
+        "co2_kg": 128.85233408780692,
+        "plug_energy_kwh": 36.052099999999975,
+        "plug_cost_tl": 164.47740633333615,
+        "flex_energy_kwh": 161.5000000000015,
+        "flex_cost_tl": 474.8099999999914,
+        "flex_energy_in_peak_pct": 0.0,
+        "peak_hourly_kw": 7.491069716598197,
+        "occupied_below_20C_h": 7.483333333333333,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 8,
+        "flex_unmet_min": 0
+      },
+      "50": {
+        "energy_kwh": 269.3631133650736,
+        "cost_tl": 966.3693438144368,
+        "co2_kg": 124.44575837466401,
+        "plug_energy_kwh": 32.73036666666585,
+        "plug_cost_tl": 149.5901819999984,
+        "flex_energy_kwh": 161.5000000000015,
+        "flex_cost_tl": 474.8099999999914,
+        "flex_energy_in_peak_pct": 0.0,
+        "peak_hourly_kw": 7.3383333333333285,
+        "occupied_below_20C_h": 11.583333333333334,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 9,
+        "flex_unmet_min": 0
+      },
+      "51": {
+        "energy_kwh": 276.15864283980875,
+        "cost_tl": 993.4594857888085,
+        "co2_kg": 127.58529299199165,
+        "plug_energy_kwh": 36.620966666666135,
+        "plug_cost_tl": 166.14430933333435,
+        "flex_energy_kwh": 161.5000000000015,
+        "flex_cost_tl": 474.8099999999914,
+        "flex_energy_in_peak_pct": 0.0,
+        "peak_hourly_kw": 7.3383333333333285,
+        "occupied_below_20C_h": 9.366666666666667,
+        "occupied_above_26C_h": 0.0,
+        "occupied_in_dark_min": 10,
+        "flex_unmet_min": 0
+      }
+    }
+  }
+}

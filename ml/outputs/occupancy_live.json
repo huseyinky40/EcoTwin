@@ -1,0 +1,9 @@
+{
+  "test": "week 4, moments with no motion for 15+ minutes",
+  "n_moments": 82464,
+  "truly_occupied_share": 0.0017583430345362826,
+  "accuracy": 0.9982416569654637,
+  "recall_occupied": 0.19310344827586207,
+  "precision_occupied": 0.5,
+  "pir_only_accuracy": 0.9982416569654637
+}

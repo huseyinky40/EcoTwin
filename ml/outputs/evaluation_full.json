@@ -1,0 +1,62 @@
+{
+  "baseline": {
+    "energy_kwh": 269.8573001977869,
+    "cost_tl": 1484.000792453162,
+    "co2_kg": 124.67407269137756,
+    "plug_energy_kwh": 31.95313333333303,
+    "plug_cost_tl": 146.32414066666666,
+    "flex_energy_kwh": 161.50000000000117,
+    "flex_cost_tl": 995.4590833333509,
+    "flex_energy_in_peak_pct": 99.80908152734777,
+    "peak_hourly_kw": 11.569404771536105,
+    "occupied_below_20C_h": 11.783333333333333,
+    "occupied_above_26C_h": 0.0,
+    "occupied_in_dark_min": 0,
+    "flex_unmet_min": 0
+  },
+  "ecotwin": {
+    "energy_kwh": 266.29927760648957,
+    "cost_tl": 1472.283913964727,
+    "co2_kg": 123.03026625419818,
+    "plug_energy_kwh": 31.95313333333303,
+    "plug_cost_tl": 146.32414066666666,
+    "flex_energy_kwh": 161.50000000000117,
+    "flex_cost_tl": 995.4590833333509,
+    "flex_energy_in_peak_pct": 99.80908152734777,
+    "peak_hourly_kw": 11.5816442458113,
+    "occupied_below_20C_h": 9.316666666666666,
+    "occupied_above_26C_h": 0.0,
+    "occupied_in_dark_min": 9,
+    "flex_unmet_min": 0
+  },
+  "ecotwin_tariff": {
+    "energy_kwh": 266.29927760649076,
+    "cost_tl": 951.63483063135,
+    "co2_kg": 123.03026625419874,
+    "plug_energy_kwh": 31.95313333333303,
+    "plug_cost_tl": 146.32414066666666,
+    "flex_energy_kwh": 161.5000000000015,
+    "flex_cost_tl": 474.8099999999914,
+    "flex_energy_in_peak_pct": 0.0,
+    "peak_hourly_kw": 7.3383333333333285,
+    "occupied_below_20C_h": 9.316666666666666,
+    "occupied_above_26C_h": 0.0,
+    "occupied_in_dark_min": 9,
+    "flex_unmet_min": 0
+  },
+  "ecotwin_tariff_no2nd": {
+    "energy_kwh": 266.2991370376228,
+    "cost_tl": 951.634215318429,
+    "co2_kg": 123.03020131138175,
+    "plug_energy_kwh": 31.95313333333303,
+    "plug_cost_tl": 146.32414066666666,
+    "flex_energy_kwh": 161.5000000000015,
+    "flex_cost_tl": 474.8099999999914,
+    "flex_energy_in_peak_pct": 0.0,
+    "peak_hourly_kw": 7.3383333333333285,
+    "occupied_below_20C_h": 9.316666666666666,
+    "occupied_above_26C_h": 0.0,
+    "occupied_in_dark_min": 9,
+    "flex_unmet_min": 0
+  }
+}

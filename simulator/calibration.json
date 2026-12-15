@@ -1,0 +1,216 @@
+{
+  "still": {
+    "start_p": 0.0013,
+    "len_min": 15,
+    "len_span": 10,
+    "source": "Aalborg camera vs PIR",
+    "target_share": 0.0125,
+    "simulated_share": 0.0125
+  },
+  "windows": {
+    "1": {
+      "opens_per_occupied_h": 0.0943,
+      "open_min_p10": 15.0,
+      "open_min_p90": 45.0,
+      "n_openings": 29
+    },
+    "2": {
+      "opens_per_occupied_h": 0.0745,
+      "open_min_p10": 15.0,
+      "open_min_p90": 45.0,
+      "n_openings": 24
+    },
+    "3": {
+      "opens_per_occupied_h": 0.0776,
+      "open_min_p10": 15.0,
+      "open_min_p90": 45.0,
+      "n_openings": 25
+    },
+    "4": {
+      "opens_per_occupied_h": 0.1138,
+      "open_min_p10": 16.500000000000007,
+      "open_min_p90": 255.0,
+      "n_openings": 40
+    },
+    "5": {
+      "opens_per_occupied_h": 0.1379,
+      "open_min_p10": 30.0,
+      "open_min_p90": 253.49999999999997,
+      "n_openings": 59
+    },
+    "6": {
+      "opens_per_occupied_h": 0.1552,
+      "open_min_p10": 45.0,
+      "open_min_p90": 585.0,
+      "n_openings": 46
+    },
+    "7": {
+      "opens_per_occupied_h": 0.1952,
+      "open_min_p10": 75.0,
+      "open_min_p90": 592.5,
+      "n_openings": 60
+    },
+    "8": {
+      "opens_per_occupied_h": 0.1768,
+      "open_min_p10": 189.0,
+      "open_min_p90": 621.0,
+      "n_openings": 53
+    },
+    "9": {
+      "opens_per_occupied_h": 0.0674,
+      "open_min_p10": 19.500000000000004,
+      "open_min_p90": 450.0,
+      "n_openings": 33
+    },
+    "10": {
+      "opens_per_occupied_h": 0.0779,
+      "open_min_p10": 22.5,
+      "open_min_p90": 172.5,
+      "n_openings": 26
+    },
+    "11": {
+      "opens_per_occupied_h": 0.0533,
+      "open_min_p10": 15.0,
+      "open_min_p90": 57.000000000000014,
+      "n_openings": 13
+    },
+    "12": {
+      "opens_per_occupied_h": 0.0357,
+      "open_min_p10": 15.0,
+      "open_min_p90": 45.0,
+      "n_openings": 9
+    },
+    "conditioned": {
+      "opens_per_occupied_h": 0.0778,
+      "open_min_p10": 15.0,
+      "open_min_p90": 123.00000000000026,
+      "n_openings": 166
+    }
+  },
+  "p_forget_light": 0.0299,
+  "p_forget_light_source": "Vienna + UCI: light still on 15-30 min after 2 of 67 departures",
+  "schedule": {
+    "source": "Aalborg offices (camera), shape centred on Turkish office hours 08:30 / 12:30 / 17:30",
+    "n_days": 522,
+    "aalborg_median_arrival_min": 520.0,
+    "aalborg_median_leave_min": 985.0,
+    "aalborg_median_lunch_min": 730.0,
+    "arrival_q": [
+      35.0,
+      440.0,
+      455.0,
+      465.0,
+      475.0,
+      475.0,
+      485.0,
+      490.0,
+      495.0,
+      502.2500000000001,
+      510.0,
+      515.0,
+      525.0,
+      535.0,
+      550.0,
+      565.0,
+      589.0,
+      615.0,
+      670.0,
+      759.75,
+      1100.0
+    ],
+    "leave_q": [
+      495.0,
+      770.0,
+      836.0,
+      925.0,
+      965.0,
+      991.25,
+      1005.0,
+      1020.0,
+      1030.0,
+      1040.0,
+      1050.0,
+      1065.0,
+      1080.0,
+      1095.0,
+      1113.5,
+      1133.75,
+      1155.0,
+      1180.0,
+      1220.0,
+      1269.5,
+      1490.0
+    ],
+    "lunch_start_q": [
+      680.0,
+      695.0,
+      710.0,
+      722.5,
+      730.0,
+      735.0,
+      740.0,
+      740.0,
+      745.0,
+      745.0,
+      750.0,
+      750.0,
+      755.0,
+      760.0,
+      765.0,
+      775.0,
+      785.0,
+      802.5,
+      820.0,
+      832.5,
+      860.0
+    ],
+    "lunch_len_q": [
+      15.0,
+      15.0,
+      20.0,
+      20.0,
+      25.0,
+      25.0,
+      30.0,
+      32.5,
+      35.0,
+      40.0,
+      45.0,
+      45.0,
+      50.0,
+      55.0,
+      55.0,
+      60.0,
+      70.0,
+      80.0,
+      105.0,
+      152.5,
+      460.0
+    ],
+    "lunch_probability": 0.710727969348659,
+    "absences_per_day": 2.0114942528735633,
+    "absence_len_q": [
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      15.0,
+      15.0,
+      15.0,
+      20.0,
+      20.0,
+      25.0,
+      30.0,
+      35.0,
+      40.0,
+      50.0,
+      60.0,
+      80.0,
+      117.74999999999977,
+      815.0
+    ]
+  }
+}

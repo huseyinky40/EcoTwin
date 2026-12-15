@@ -1,0 +1,90 @@
+{
+  "method": "permutation importance on test week 4, 10 repeats",
+  "preheat": {
+    "base_score": 0.9794369649976986,
+    "loss": {
+      "Time of day": {
+        "mean": 0.10058151376584619,
+        "sd": 0.0024140103482895676
+      },
+      "Day of week / weekend": {
+        "mean": 0.06748462417243735,
+        "sd": 0.0005943200012035432
+      },
+      "Meeting room or office": {
+        "mean": 0.0025791565606227973,
+        "sd": 0.00022525991984298732
+      },
+      "Minutes since last motion": {
+        "mean": 0.1292622295663909,
+        "sd": 0.0018140204178044544
+      },
+      "Motion in the last 15 min": {
+        "mean": -0.0013867494738812104,
+        "sd": 6.670459785200025e-05
+      },
+      "Room used at this time yesterday": {
+        "mean": -0.0003375299679468924,
+        "sd": 9.200454633740446e-05
+      },
+      "Room used at this time last week": {
+        "mean": 0.0002562090480587753,
+        "sd": 0.00012831908037369327
+      }
+    }
+  },
+  "second_opinion": {
+    "base_score": 0.9138342100797556,
+    "loss": {
+      "Minutes since last motion": {
+        "mean": 0.03629550513570434,
+        "sd": 0.005718937975250259
+      },
+      "Motion in the last 30 min": {
+        "mean": 0.015460416645870967,
+        "sd": 0.0009329662186561841
+      },
+      "Motion in the last 60 min": {
+        "mean": 0.004811603497669214,
+        "sd": 0.0017182509410228336
+      },
+      "Humidity change (15/30 min)": {
+        "mean": 0.0029306829638354737,
+        "sd": 0.00365577933250048
+      },
+      "Time of day": {
+        "mean": 0.04162875195895428,
+        "sd": 0.01307471019275661
+      },
+      "Meeting room or office": {
+        "mean": 0.06800464908515587,
+        "sd": 0.014085101621618567
+      }
+    }
+  },
+  "forecast": {
+    "base_score": 0.46424964501528804,
+    "loss": {
+      "Hour of day": {
+        "mean": 0.046723485930019945,
+        "sd": 0.003989496831500781
+      },
+      "Day of week / weekend": {
+        "mean": 0.07913193338904134,
+        "sd": 0.013223790253408899
+      },
+      "Same hour yesterday": {
+        "mean": 0.2197731299318193,
+        "sd": 0.02495426879421541
+      },
+      "Same hour last week": {
+        "mean": 0.3818233646602555,
+        "sd": 0.03239804380988234
+      },
+      "Yesterday's average": {
+        "mean": -0.013973744872309924,
+        "sd": 0.009439156130462367
+      }
+    }
+  }
+}
